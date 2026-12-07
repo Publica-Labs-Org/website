@@ -4,7 +4,7 @@ export const site = {
   description:
     "An independent lab for public research in the humanities: history, economics and art, made with AI and current tools, and published for anyone to use.",
   email: "hello@publicalabs.org",
-  github: "https://github.com/publicalabs",
+  github: "https://github.com/Publica-Labs-Org",
 } as const
 
 /** A Wikimedia Commons photograph, shown at a standard thumbnail width, with its credit. */
