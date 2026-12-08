@@ -25,7 +25,7 @@ export const projects: Project[] = [
     slug: "sitesee",
     name: "SiteSee",
     field: "History",
-    line: "A map of historical places, with the story of each one, a spoken history, and the sources behind it. On iPhone and the web.",
+    line: "The graph's first public app: a map of historical places, each with its story, a spoken history and the sources behind it. On iPhone and the web.",
     status: "Live",
     url: "https://getsitesee.com",
     page: "/projects/sitesee",

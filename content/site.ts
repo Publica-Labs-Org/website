@@ -2,7 +2,7 @@ export const site = {
   name: "Publica Labs",
   origin: "https://publicalabs.org",
   description:
-    "An independent lab for public research in the humanities: history, economics and art, made with AI and current tools, and published for anyone to use.",
+    "An independent applied AI lab taking on hard problems in history, economics and art, for the public.",
   email: "hello@publicalabs.org",
   github: "https://github.com/Publica-Labs-Org",
 } as const
