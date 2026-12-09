@@ -743,6 +743,11 @@ main {
   line-height: 1.55;
 }
 
+.ways {
+  margin: 8px 0 40px;
+  max-width: 1100px;
+}
+
 /* the graph's public app */
 .product {
   position: relative;

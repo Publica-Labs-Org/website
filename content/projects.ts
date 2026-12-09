@@ -25,7 +25,7 @@ export const projects: Project[] = [
     slug: "sitesee",
     name: "SiteSee",
     field: "History",
-    line: "The first production surface on the graph: a geospatial atlas of historical places, each with its narrative, a synthesised spoken history and its full source list. On iPhone and the web.",
+    line: "A map of historical places. Each one has a short article, a spoken history you can listen to, and its full list of sources. On iPhone and the web.",
     status: "Live",
     url: "https://getsitesee.com",
     page: "/projects/sitesee",

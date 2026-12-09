@@ -1,6 +1,6 @@
 # publicalabs.org
 
-The website of [Publica Labs](https://publicalabs.org), an independent lab for public research in the humanities: history, economics and art, made with AI and current tools.
+The website of [Publica Labs](https://publicalabs.org), an independent research group working across the social sciences. We use AI to build apps, tools and datasets for the public.
 
 Its first project is [SiteSee](https://getsitesee.com), a map of historical places.
 
@@ -34,6 +34,6 @@ The graph drawn in the History section (`public/graph.bin` and `public/graph.jso
 SUPABASE_URL=… SUPABASE_ANON_KEY=… node scripts/build-graph.mjs
 ```
 
-The History section describes the vision: its large figures are 2030 ambitions, written in `app/page.tsx` under a heading that says so. The graph panel shows real claims from today's graph. The section words live in `content/lab.ts`. The history graph's figures and the Rievaulx Abbey claims shown in the History section are a dated snapshot in `content/graph.ts`, counted in the SiteSee database (accepted claims, entities, cited sources); count again and update it when they move on. Projects live in `content/projects.ts`. Photographs and the painting load from Wikimedia Commons at standard thumbnail widths and keep their credits.
+The History section shows what exists today: the graph panel shows real claims from the graph, and the projects that are only ideas are marked Research. Keep it that way; the page should not claim more than has been built. The section words live in `content/lab.ts`. The history graph's figures and the Rievaulx Abbey claims shown in the History section are a dated snapshot in `content/graph.ts`, counted in the SiteSee database (accepted claims, entities, cited sources); count again and update it when they move on. Projects live in `content/projects.ts`. Photographs and the painting load from Wikimedia Commons at standard thumbnail widths and keep their credits.
 
 Deployed on Vercel from `main`.
