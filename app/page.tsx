@@ -71,7 +71,7 @@ export default function Home() {
         {/* ---------- Hero ---------- */}
         <section className="hero" id="top" data-stage="hero" data-name="Publica Labs">
           <h1 className="hero-title split">
-            <Words lines={["Machine intelligence", "for the human world,", "*in public.*"]} />
+            <Words lines={["Social science research,", "*built for the public.*"]} />
           </h1>
           <div className="hero-foot">
             <p className="hero-lede reveal">{hero.lede}</p>
@@ -111,10 +111,10 @@ export default function Home() {
           <section className="field field-left" id="history" data-stage="history" data-name="History">
             <div className="column">
               <p className="label caps reveal">
-                <span>02</span>History · <em className="on">Vision</em>
+                <span>02</span>History · <em className="on">Live</em>
               </p>
               <h2 className="field-title split">
-                <Words lines={["The complete graph", "*of the past.*"]} />
+                <Words lines={["What happened,", "*and how we know.*"]} />
               </h2>
               <p className="field-line reveal">{history.lede}</p>
 
@@ -123,7 +123,7 @@ export default function Home() {
 
               <GraphInspector />
 
-              <h3 className="small-head caps reveal">What it unlocks</h3>
+              <h3 className="small-head caps reveal">What it could help with</h3>
               <p className="field-line field-line-small reveal">{history.discovery}</p>
               <ul className="audiences">
                 {history.audiences.map(([title, line]) => (
@@ -137,7 +137,7 @@ export default function Home() {
               <div className="product reveal">
                 <span id="sitesee" className="anchor" />
                 <p className="product-kicker caps">
-                  <i aria-hidden="true" /> Live · Built on the graph
+                  <i aria-hidden="true" /> Live · Our first app
                 </p>
                 <h3 className="product-name">SiteSee</h3>
                 <p className="product-line">{sitesee.line}</p>
@@ -160,7 +160,7 @@ export default function Home() {
                 <span>03</span>Economics · Research
               </p>
               <h2 className="field-title split">
-                <Words lines={["Causality,", "*with provenance.*"]} />
+                <Words lines={["How people earned,", "*traded and spent.*"]} />
               </h2>
               <p className="field-line reveal">{economics.lede}</p>
 
@@ -177,7 +177,7 @@ export default function Home() {
                 <span>04</span>Art · Research
               </p>
               <h2 className="field-title split">
-                <Words lines={["The topology", "*of art.*"]} />
+                <Words lines={["How art travelled,", "*and who shaped it.*"]} />
               </h2>
               <p className="field-line reveal">{art.lede}</p>
 
@@ -221,6 +221,14 @@ export default function Home() {
             <Words lines={["Work with us."]} />
           </h2>
           <p className="contact-line reveal">{join.line}</p>
+          <ul className="audiences ways">
+            {join.ways.map(([title, line]) => (
+              <li key={title} className="reveal">
+                <strong className="caps">{title}</strong>
+                <p>{line}</p>
+              </li>
+            ))}
+          </ul>
           <a className="email" href={`mailto:${site.email}`} data-magnetic>
             {site.email}
           </a>

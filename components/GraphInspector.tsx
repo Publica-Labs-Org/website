@@ -699,7 +699,7 @@ export function GraphInspector() {
                   </div>
                 )}
                 <div>
-                  <dt>Epistemic status</dt>
+                  <dt>Status</dt>
                   <dd className={claim.certainty === "disputed" ? "disputed" : undefined}>{claim.certainty}</dd>
                 </div>
               </dl>
@@ -708,9 +708,9 @@ export function GraphInspector() {
               </blockquote>
               <ul className="claim-checks caps">
                 <li>Passage matched word for word</li>
-                <li>Entity linking</li>
-                <li>Schema and temporal constraints</li>
-                <li>Cross-model adjudication: entailed</li>
+                <li>Names match known people and places</li>
+                <li>Dates are possible</li>
+                <li>A second model agrees</li>
               </ul>
             </div>
           ))}
