@@ -700,10 +700,10 @@ export function GraphInspector() {
                 </div>
               </dl>
               <blockquote className="claim-evidence">
-                <span className="caps">Source span</span>“{claim.evidence}”
+                <span className="caps">From SiteSee’s history of this place</span>“{claim.evidence}”
               </blockquote>
               <ul className="claim-checks caps">
-                <li>Verbatim span attribution</li>
+                <li>Passage matched word for word</li>
                 <li>Entity linking</li>
                 <li>Schema and temporal constraints</li>
                 <li>Cross-model adjudication: entailed</li>

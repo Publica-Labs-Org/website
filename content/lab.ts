@@ -36,7 +36,7 @@ export const history = {
     {
       name: "History Graph",
       status: "Live",
-      line: "The first kernel, running today: a temporal knowledge graph in which model-extracted claims are grounded in source passages and checked by a second model.",
+      line: "The first kernel, running today: a temporal knowledge graph in which model-extracted claims are tied to passages in SiteSee’s written histories and checked by a second model.",
       tags: ["LLM extraction", "Entity resolution", "Temporal knowledge graphs"],
     },
     {
