@@ -281,7 +281,7 @@ export default function Home() {
           </div>
 
           <div className="stack">
-            <h3 className="small-head caps reveal">Technical stack</h3>
+            <h3 className="small-head caps reveal">Research stack</h3>
             <dl>
               {approach.stack.map(([layer, items]) => (
                 <div key={layer} className="reveal">

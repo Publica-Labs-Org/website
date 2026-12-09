@@ -1549,7 +1549,7 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
   .graph-stage {
-    min-height: min(118vw, 520px);
+    min-height: min(150vw, 580px);
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
@@ -1583,8 +1583,32 @@ main {
   .contact {
     padding: 36vh 20px 24px;
   }
+  /* The scene sits in the top of a phone screen; dim it where the words are. */
   .veil {
-    background: radial-gradient(140% 80% at 50% 30%, transparent 30%, rgb(7 7 8 / 82%) 100%);
+    background:
+      linear-gradient(to bottom, transparent 36%, rgb(7 7 8 / 62%) 52%),
+      radial-gradient(140% 80% at 50% 30%, transparent 30%, rgb(7 7 8 / 82%) 100%);
+  }
+  .nav nav a,
+  .graph-controls button,
+  .claim-picks button {
+    min-height: 44px;
+  }
+  .graph-zoom {
+    bottom: 56px;
+  }
+  .graph-zoom button {
+    width: 44px;
+    height: 44px;
+  }
+  /* One swipeable row, so the choices do not cover the graph. */
+  .graph-controls {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .graph-controls button {
+    flex: none;
   }
   main {
     text-shadow: 0 1px 22px rgb(7 7 8 / 95%), 0 0 2px rgb(7 7 8 / 60%);

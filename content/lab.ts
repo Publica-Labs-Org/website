@@ -26,7 +26,7 @@ export const about = {
   pillars: [
     ["Public infrastructure", "A substrate for researchers, students, institutions and agents alike. Optimised for knowledge, not engagement."],
     ["Frontier-hard problems", "Long-tail languages, noisy and missing data, shifting distributions, live events, causal questions with no counterfactual. The places benchmarks stop."],
-    ["Verifiable by construction", "Every assertion carries its provenance, its epistemic status and a path back to source. Trust is checked, not asked for."],
+    ["Verifiable by construction", "The design rule: every assertion carries its provenance, its epistemic status and a path back to source. Trust should be checked, not asked for."],
   ] as Pair[],
 }
 
@@ -42,8 +42,8 @@ export const history = {
     {
       name: "Universal Reader",
       status: "Research",
-      line: "A foundation model for the whole documentary record: cuneiform to shorthand, damaged, undeciphered or never transcribed, with calibrated uncertainty on every glyph.",
-      tags: ["Multimodal pretraining", "Zero-shot decipherment", "HTR at corpus scale"],
+      line: "A foundation model for the whole documentary record: cuneiform to shorthand, damaged or never transcribed, with calibrated uncertainty on every glyph.",
+      tags: ["Multimodal pretraining", "Cross-script transfer", "HTR at corpus scale"],
     },
     {
       name: "Chronology Engine",
@@ -61,12 +61,12 @@ export const history = {
   threads: [
     ["Multimodal ingestion", "Agent swarms stream archives, scans, inscriptions, maps and excavation data through a unified script-agnostic encoder into a content-addressed evidence lake."],
     ["Neurosymbolic extraction", "Schema-constrained decoding emits n-ary, event-centric hyperedges with bitemporal validity: when it held, and when it was asserted."],
-    ["Joint world inference", "Identity, chronology and geography are solved together by amortised variational inference over a billion-node factor graph, not resolved one pair at a time."],
-    ["Source-dependence modelling", "Latent stemmatics reconstructs who copied whom, so evidential weight reflects independent witnesses, never repetition."],
-    ["Adversarial verification", "Heterogeneous model ensembles run structured debate and counter-evidence search, with conformal bounds on error and experts adjudicating the frontier."],
+    ["Joint world inference", "Identity, chronology and geography are solved together by amortised variational inference over a multi-billion-node factor graph, not resolved one pair at a time."],
+    ["Source-dependence modelling", "Latent stemmatics infers who copied whom, so evidential weight reflects independent witnesses, never repetition."],
+    ["Adversarial verification", "Heterogeneous model ensembles run structured debate and counter-evidence search, with conformally calibrated error estimates and experts adjudicating the frontier."],
     ["Continual belief revision", "New evidence propagates incrementally through posteriors, with full lineage, so any past state of knowledge can be replayed."],
     ["Active inference", "Expected information gain ranks the next manuscript to scan, site to excavate or sample to date, closing the loop with the physical world."],
-    ["Temporal graph foundation model", "Pretrained on the graph itself for link prediction, lacuna restoration and counterfactual query, every output traceable to evidence."],
+    ["Temporal graph foundation model", "Pretrained on the graph itself for link prediction, lacuna restoration and counterfactual query, every answer checked back against its evidence."],
   ] as Pair[],
   discovery:
     "At completeness, history becomes an experimental science: hypotheses tested against the whole record at once, lost connections inferred, and the gaps themselves mapped.",
@@ -127,11 +127,11 @@ export const art = {
 }
 
 export const approach = {
-  lede: "One epistemology across every field. Pick problems where the public stakes are high and current models fail; build what they need; evaluate adversarially; report the error as prominently as the result.",
+  lede: "One epistemology across every field, and the standard we are building towards: pick problems where the public stakes are high and current models fail; build what they need; evaluate adversarially; report the error as prominently as the result.",
   principles: [
     ["Problem-first research", "The question selects the method, from prompt-level orchestration to novel architectures. Never the reverse."],
-    ["Evaluation as a first-class artefact", "Held-out, source-disjoint evaluation, with error rates published beside findings."],
-    ["Calibrated uncertainty", "Intervals on estimates, status labels on claims, abstention over confabulation."],
+    ["Evaluation as a first-class artefact", "We aim for held-out, source-disjoint evaluation, with error rates published beside findings."],
+    ["Calibrated uncertainty", "The goal: intervals on estimates, status labels on claims, abstention over confabulation."],
     ["Model-agnostic", "Open or frontier, distilled or trained from scratch: each task routes to the best capability per unit cost."],
     ["Aiming to be open", "Our goal is open data, code and weights wherever rights allow, usable without an account."],
     ["Responsible by design", "Rights, licensing, privacy and source communities are design constraints from the first token, not a review at the end."],
@@ -140,7 +140,7 @@ export const approach = {
     ["Question", "A public problem, specified with the domain experts who know where it breaks."],
     ["Corpus", "Texts, images, studies and series, ingested with provenance and licence metadata."],
     ["Model", "Composed, fine-tuned or trained for the task."],
-    ["Evaluate", "Held-out benchmarks, cross-model checks and expert review gate every release."],
+    ["Evaluate", "Held-out benchmarks, cross-model checks and expert review will gate each research release."],
     ["Release", "Products first, then data, tooling and papers, opened wherever rights allow."],
   ] as Pair[],
   stack: [
