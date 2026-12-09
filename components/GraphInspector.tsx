@@ -664,7 +664,11 @@ export function GraphInspector() {
       </div>
 
       <div className="inspector-side">
-        <div className="claim-picks" role="group" aria-label={`Claims about ${placeName}`}>
+        {/* the claims always belong to one place; away from it, say they are a sample */}
+        <p className="claim-place caps" id="claim-place">
+          {mode.kind === "focus" ? "Claims about" : "Sample claims about"} <span>{placeName}</span>
+        </p>
+        <div className="claim-picks" role="group" aria-labelledby="claim-place">
           {claims.map((claim, i) => (
             <button key={claim.node} type="button" className="caps" aria-pressed={i === active} onClick={() => choose(i)}>
               {claim.node}
