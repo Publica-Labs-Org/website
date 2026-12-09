@@ -4,7 +4,7 @@
  *
  *   0 temple   the lab's mark: three columns under a lintel, on a step
  *   1 galaxy   the record: more than anyone can read
- *   2 globe    History: the land, and SiteSee's published places, brighter
+ *   2 globe    History: the land, with places across it brighter
  *   3 ridges   Economics: a landscape of lines (drawn in the shader)
  *   4 painting Art: Monet's Impression, Sunrise, one point per sample
  *   5 lattice  Approach: order, with a check sweeping through it

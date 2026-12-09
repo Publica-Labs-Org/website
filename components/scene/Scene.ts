@@ -1,6 +1,7 @@
 import * as THREE from "three"
 
 import places from "@/content/places.json"
+import { worldPoints } from "@/content/world-points"
 
 import { fragmentShader, vertexShader, dustFragment, dustVertex } from "./shaders"
 import { makeTargets, samplePainting, type Targets } from "./shapes"
@@ -65,7 +66,7 @@ export class Scene {
       land = null
     }
     this.wide = window.innerWidth > 760
-    this.targets = makeTargets(this.count, land, places.places as [number, number][], this.wide)
+    this.targets = makeTargets(this.count, land, [...(places.places as [number, number][]), ...worldPoints], this.wide)
     this.build()
     this.resize()
     this.loadPainting()

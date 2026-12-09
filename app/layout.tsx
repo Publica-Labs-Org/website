@@ -24,11 +24,8 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 }
 
-/**
- * Marks the page as scripted before it paints, so the preloader and the reveals only hide
- * content when something will show it again. A visitor who asks for reduced motion gets no preloader.
- */
-const boot = `(function(d){var c=d.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){c.add('preload')}})(document)`
+/** Marks the page as scripted before it paints, so the reveals only hide content when something will show it again. */
+const boot = `document.documentElement.classList.add('js')`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

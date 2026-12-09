@@ -17,189 +17,150 @@ export type LabProject = {
 export type Pair = readonly [title: string, line: string]
 
 export const hero = {
-  kicker: "Publica Labs · Applied AI lab",
-  lede: "We apply the most capable AI to history, economics and art, where commercial AI rarely goes, and release everything we make in the open.",
+  lede: "We are building machine intelligence for human activity, past and present: systems that read, ground, link and reason over history, economics and art, where evidence is sparse, multilingual, contradictory and still arriving. We aim to release what we build as public infrastructure.",
 }
 
 export const about = {
   manifesto:
-    "Understanding how people live, trade and create should be public. Much of what it takes is still out of reach: economies no survey measures, prices that move faster than official statistics, collections no one can search, scrolls too fragile to open. AI can now estimate a village's wealth from orbit, simulate how an economy answers a shock, look beneath the paint of a masterpiece and read a sealed scroll. Publica Labs points that capability at public problems, and puts what it builds in public hands.",
+    "Human activity has never been legible as a whole. We want to make it computable: a living, verifiable world model of how people live, trade and create, then and now, with provenance on every edge, built as a public good.",
   pillars: [
-    ["For the public", "Open by default. Built for researchers, students, public institutions and curious people, not for engagement."],
-    ["Hard problems", "We take on what commercial AI leaves alone: damaged objects, sparse data, centuries of change, whole economies in motion."],
-    ["Shows its working", "Every result says how sure it is and what it rests on, so anyone can check it."],
+    ["Public infrastructure", "A substrate for researchers, students, institutions and agents alike. Optimised for knowledge, not engagement."],
+    ["Frontier-hard problems", "Long-tail languages, noisy and missing data, shifting distributions, live events, causal questions with no counterfactual. The places benchmarks stop."],
+    ["Verifiable by construction", "Every assertion carries its provenance, its epistemic status and a path back to source. Trust is checked, not asked for."],
   ] as Pair[],
 }
 
 export const history = {
-  lede: "Our history programme turns the scattered record into connected, verifiable data. At its core is an open knowledge graph of world history, built by language models and checked claim by claim, with tools and apps on top of it.",
+  lede: "Our vision: the definitive computable record of the human past. Every surviving source read in every script, every assertion grounded, dated and contested, all of it fused into one probabilistic world model that can be queried, audited and simulated.",
   projects: [
     {
       name: "History Graph",
       status: "Live",
-      line: "An open knowledge graph of places, people, events and the relations between them. Every claim is extracted by a language model, grounded in a verbatim passage and checked by a second model.",
-      tags: ["LLM extraction", "Entity resolution", "Knowledge graphs"],
+      line: "The first kernel, running today: a temporal knowledge graph in which model-extracted claims are grounded in source passages and checked by a second model.",
+      tags: ["LLM extraction", "Entity resolution", "Temporal knowledge graphs"],
     },
     {
-      name: "Archive Reader",
+      name: "Universal Reader",
       status: "Research",
-      line: "Handwritten text recognition and layout analysis for parish registers, letters, charters and court rolls, so records no one has transcribed become searchable, linked and citable.",
-      tags: ["Vision-language models", "HTR", "Layout analysis"],
+      line: "A foundation model for the whole documentary record: cuneiform to shorthand, damaged, undeciphered or never transcribed, with calibrated uncertainty on every glyph.",
+      tags: ["Multimodal pretraining", "Zero-shot decipherment", "HTR at corpus scale"],
     },
     {
-      name: "Old Maps",
+      name: "Chronology Engine",
       status: "Research",
-      line: "Historical maps georeferenced and vectorised by vision models, so roads, field boundaries and lost villages can be compared across centuries and joined to the graph.",
-      tags: ["Segmentation", "Georeferencing", "GIS"],
+      line: "Global probabilistic inference over dates, joining texts, stratigraphy, radiocarbon, tree rings and astronomy, so one new observation re-dates everything it touches.",
+      tags: ["Bayesian inference", "Probabilistic programming", "Multi-proxy fusion"],
     },
     {
-      name: "Ask the Record",
+      name: "Counterfactual History",
       status: "Research",
-      line: "Question answering over the graph and its sources, where every sentence of an answer cites the passage it rests on, and says so when the record is silent.",
-      tags: ["GraphRAG", "Citation grounding", "Evaluation"],
+      line: "Causal world models and agent populations that stress-test explanations of why empires fell, prices broke and ideas spread.",
+      tags: ["Causal world models", "Agent-based simulation", "Mechanism discovery"],
     },
   ] as LabProject[],
   threads: [
-    ["Claim extraction", "Language models read each history sentence by sentence and emit typed, dated claims (founded, held, besieged, dissolved by), each tied to the sentence it came from."],
-    ["Evidence grounding", "A claim is accepted only when its evidence appears word for word in a stored source. No passage, no claim, so a model's guess has nowhere to land."],
-    ["Entity resolution", "Names are matched to known people, places, groups and events, so Walter l'Espec and Walter Espec become one node across every document."],
-    ["Cross-model verification", "An independent second model reviews every claim against its evidence. Anything it does not confirm is dropped."],
-    ["Calibrated uncertainty", "Where the record disagrees, the graph keeps both accounts and labels them disputed, probable or legend, instead of averaging them away."],
-    ["Thematic structure", "Nested themes (empires, dynasties, wars, crusades, revolutions) connect local events to the larger stories they belong to."],
+    ["Multimodal ingestion", "Agent swarms stream archives, scans, inscriptions, maps and excavation data through a unified script-agnostic encoder into a content-addressed evidence lake."],
+    ["Neurosymbolic extraction", "Schema-constrained decoding emits n-ary, event-centric hyperedges with bitemporal validity: when it held, and when it was asserted."],
+    ["Joint world inference", "Identity, chronology and geography are solved together by amortised variational inference over a billion-node factor graph, not resolved one pair at a time."],
+    ["Source-dependence modelling", "Latent stemmatics reconstructs who copied whom, so evidential weight reflects independent witnesses, never repetition."],
+    ["Adversarial verification", "Heterogeneous model ensembles run structured debate and counter-evidence search, with conformal bounds on error and experts adjudicating the frontier."],
+    ["Continual belief revision", "New evidence propagates incrementally through posteriors, with full lineage, so any past state of knowledge can be replayed."],
+    ["Active inference", "Expected information gain ranks the next manuscript to scan, site to excavate or sample to date, closing the loop with the physical world."],
+    ["Temporal graph foundation model", "Pretrained on the graph itself for link prediction, lacuna restoration and counterfactual query, every output traceable to evidence."],
   ] as Pair[],
   discovery:
-    "Connected, the record shows patterns no single archive does: networks of patrons, chains of daughter houses, the reach of a dynasty or a trade.",
+    "At completeness, history becomes an experimental science: hypotheses tested against the whole record at once, lost connections inferred, and the gaps themselves mapped.",
   audiences: [
-    ["For academia", "Query connections across centuries and regions, with every edge traceable to a passage you can cite."],
-    ["For independent researchers", "Leads, networks and timelines that would take months to assemble by hand, open and free."],
-    ["For everyone", "Practical, trustworthy history in apps people use every day."],
+    ["For academia", "The aim: any question across any span of time, answered with its evidence, its dissent and its confidence."],
+    ["For frontier AI", "A grounded, temporal, contradiction-aware benchmark and training substrate for long-horizon reasoning."],
+    ["For everyone", "The whole past, explorable by anyone, in their own language."],
   ] as Pair[],
 }
 
 export const economics = {
-  lede: "Economies are hard to see. Official figures arrive months late, miss the poorest places and say little about cause. We are building AI that measures economies from new kinds of data, traces how shocks spread from firm to firm and country to country, and tests policies in simulation before anyone has to live with them.",
+  lede: "Economic knowledge is a tangle of causal claims with uneven identification. We want to compile it into a machine-readable evidence graph: every effect traceable to its design, its sample and its dissenters.",
   chain: ["Event", "Prices", "Wages", "Trade", "Development"],
   projects: [
     {
-      name: "Event Models",
+      name: "Causal Evidence Graph",
       status: "Research",
-      line: "Wars, droughts, epidemics, strikes and reforms pulled from news and archives as structured events, linked to the prices, wages and trade they moved, to measure what each one changed.",
-      tags: ["Event extraction", "Event studies", "Causal inference"],
+      line: "Extracting estimands, identification strategies and effect sizes from the literature into one graph, where heterogeneity and disagreement are first-class objects.",
+      tags: ["Causal inference", "Meta-science", "Knowledge graphs"],
     },
     {
-      name: "Wealth from Orbit",
+      name: "Historical Analogues",
       status: "Research",
-      line: "Living standards estimated village by village from satellite imagery and night lights, for the places surveys rarely reach, with an uncertainty range on every estimate.",
-      tags: ["Remote sensing", "Vision transformers", "Small-area estimation"],
+      line: "Retrieval over centuries of shocks to find structurally similar episodes, with explicit similarity criteria and honest limits on transportability.",
+      tags: ["Representation learning", "Event studies", "External validity"],
     },
     {
-      name: "Shock Networks",
+      name: "Latent Economy",
       status: "Research",
-      line: "Graph neural networks over supply chains and trade routes that trace how a closed port, a failed harvest or a sanction spreads through the economy.",
-      tags: ["Graph neural networks", "Production networks", "Contagion"],
-    },
-    {
-      name: "Agent Economies",
-      status: "Research",
-      line: "Thousands of language-model agents acting as households, firms and governments, so a tax or a subsidy can be tested in simulation first, and reinforcement learning can search for better designs.",
-      tags: ["LLM agents", "Multi-agent simulation", "Reinforcement learning"],
-    },
-    {
-      name: "Nowcasting",
-      status: "Research",
-      line: "Estimates of growth, prices and jobs for today rather than months from now, from shipping traffic, online prices and the language of the news.",
-      tags: ["Time-series foundation models", "Text as data", "Conformal prediction"],
-    },
-    {
-      name: "Climate Exposure",
-      status: "Research",
-      line: "Crop yields and flood losses predicted from satellite and weather data, so the places most exposed to a changing climate can see their risk early.",
-      tags: ["Earth observation", "Downscaling", "Risk modelling"],
+      line: "Inferring the activity official statistics never observe, from heterogeneous proxies, with calibrated intervals on every estimate.",
+      tags: ["Small-area estimation", "Multimodal fusion", "Conformal prediction"],
     },
   ] as LabProject[],
-  methods: ["Double machine learning", "Causal forests", "Synthetic controls", "Census record linkage", "Bayesian time series"],
 }
 
 export const art = {
-  lede: "Most of the world's art is out of reach: in storerooms, under later paint, in scrolls too fragile to open, in buildings that no longer stand. We use AI to see what the eye cannot, rebuild what was lost, and open every collection to everyone, including people who cannot see it.",
+  lede: "Art is a high-dimensional record of how ideas move. We want to model it relationally: influence, iconography, provenance and reception as one connected, evidence-bearing graph.",
   projects: [
     {
-      name: "Living Gallery",
+      name: "Transmission Graph",
       status: "Research",
-      line: "Rooms, buildings and scenes rebuilt with Gaussian splatting and neural radiance fields, so people can walk into a work's world on the web, a phone or a headset.",
-      tags: ["3D Gaussian splatting", "NeRF", "WebGPU"],
+      line: "Planetary-scale pattern recognition across movements, countries and centuries: surfacing shared motifs, parallel inventions and hidden lines of influence. Visual similarity proposes, documentary evidence disposes.",
+      tags: ["Multimodal embeddings", "Cross-cultural pattern mining", "Computational iconography"],
     },
     {
-      name: "Unseen Layers",
+      name: "Latent Aesthetics",
       status: "Research",
-      line: "Hyperspectral and X-ray fluorescence scans unmixed by machine learning to reveal underdrawings, earlier paintings hidden beneath, and maps of the pigments a painter used.",
-      tags: ["Hyperspectral imaging", "Spectral unmixing", "Self-supervised learning"],
+      line: "Mechanistic interpretability over vision foundation models trained on the history of art, surfacing visual concepts and lineages that no art historian has named.",
+      tags: ["Mechanistic interpretability", "Sparse autoencoders", "Self-supervised vision"],
     },
     {
-      name: "Sealed Texts",
+      name: "Generative Process Models",
       status: "Research",
-      line: "Scrolls and books too damaged to open, scanned with X-ray CT, unwrapped virtually and read by models trained to find ink the eye cannot see.",
-      tags: ["Volumetric segmentation", "Ink detection", "3D deep learning"],
-    },
-    {
-      name: "Lost Works",
-      status: "Research",
-      line: "Destroyed buildings and artworks rebuilt from archival and visitors' photographs, and faded colour restored as clearly labelled hypotheses, with the original untouched.",
-      tags: ["Multi-view reconstruction", "Diffusion inpainting", "Uncertainty"],
-    },
-    {
-      name: "Open Collections",
-      status: "Research",
-      line: "Every open collection searchable by what a work shows, its composition, motifs, gestures and saints, and described for blind and partially sighted visitors in any language.",
-      tags: ["Multimodal embeddings", "Vision-language models", "Accessibility"],
-    },
-    {
-      name: "Provenance Tracer",
-      status: "Research",
-      line: "Who owned a work and when, pulled from auction catalogues and dealers' stock books into one chain, to support research into looted art.",
-      tags: ["Document AI", "Record linkage", "Knowledge graphs"],
+      line: "World models of how a work was made, inferring the sequence of strokes, materials and decisions, to test attributions and simulate lost works as labelled hypotheses.",
+      tags: ["Inverse rendering", "Video diffusion", "Simulation-based inference"],
     },
   ] as LabProject[],
-  methods: ["Neural rendering", "Diffusion models", "Pose estimation", "Optical music recognition", "Audio restoration"],
 }
 
 export const approach = {
-  lede: "The same standards apply in every field. We choose problems that matter to the public and are hard for AI, build the models they need, measure how well those models work, and release what we learn.",
+  lede: "One epistemology across every field. Pick problems where the public stakes are high and current models fail; build what they need; evaluate adversarially; report the error as prominently as the result.",
   principles: [
-    ["Problems first", "We start from a public question and choose the method it needs, from a fine-tuned model to a new architecture, not the other way round."],
-    ["Measured, not assumed", "We test every model on data it has not seen, and publish how often it is wrong beside what it found."],
-    ["Honest uncertainty", "Estimates come with ranges, reconstructions are labelled as hypotheses, and disagreement is shown rather than averaged away."],
-    ["Model-agnostic", "Open or commercial, fine-tuned or trained from scratch: each task goes to what does it best for its cost."],
-    ["Open by default", "Open data, open-source code and open weights wherever rights allow. Free to use, without an account."],
-    ["Responsible by design", "Rights, licences, privacy and the communities a collection comes from are respected from the first scan, and every image keeps its credit."],
+    ["Problem-first research", "The question selects the method, from prompt-level orchestration to novel architectures. Never the reverse."],
+    ["Evaluation as a first-class artefact", "Held-out, source-disjoint evaluation, with error rates published beside findings."],
+    ["Calibrated uncertainty", "Intervals on estimates, status labels on claims, abstention over confabulation."],
+    ["Model-agnostic", "Open or frontier, distilled or trained from scratch: each task routes to the best capability per unit cost."],
+    ["Aiming to be open", "Our goal is open data, code and weights wherever rights allow, usable without an account."],
+    ["Responsible by design", "Rights, licensing, privacy and source communities are design constraints from the first token, not a review at the end."],
   ] as Pair[],
   pipeline: [
-    ["Question", "A public problem, shaped with the people who know it best: historians, economists, curators and communities."],
-    ["Data", "Scans, images, texts, prices, satellite passes and recordings, gathered with their licences."],
-    ["Model", "Models trained, fine-tuned or composed for the task, from 3D scenes to simulated economies."],
-    ["Test", "Held-out benchmarks, independent checks and expert review decide what is good enough to ship."],
-    ["Release", "Open data, open-source tools, apps and papers, released for public use."],
+    ["Question", "A public problem, specified with the domain experts who know where it breaks."],
+    ["Corpus", "Texts, images, studies and series, ingested with provenance and licence metadata."],
+    ["Model", "Composed, fine-tuned or trained for the task."],
+    ["Evaluate", "Held-out benchmarks, cross-model checks and expert review gate every release."],
+    ["Release", "Products first, then data, tooling and papers, opened wherever rights allow."],
   ] as Pair[],
   stack: [
-    ["Vision", ["Vision transformers", "Satellite imagery", "Hyperspectral unmixing", "Volumetric segmentation", "Pose estimation"]],
-    ["3D", ["3D Gaussian splatting", "Neural radiance fields", "Multi-view reconstruction", "Diffusion inpainting"]],
-    ["Language", ["LLM extraction", "Long-context reasoning", "Multilingual models", "Retrieval-augmented generation"]],
-    ["Graphs", ["Knowledge graphs", "Graph neural networks", "Entity resolution", "Record linkage"]],
-    ["Modelling", ["Causal machine learning", "LLM agent simulation", "Reinforcement learning", "Time-series foundation models"]],
-    ["Evaluation", ["Held-out benchmarks", "Conformal prediction", "Calibration", "Red-teaming"]],
-    ["Infrastructure", ["Agent orchestration", "Distributed training", "Vector search", "WebGPU"]],
+    ["Language", ["LLM information extraction", "Long-context reasoning", "Cross-lingual transfer", "Retrieval-augmented generation"]],
+    ["Graphs", ["Temporal knowledge graphs", "Entity resolution", "Record linkage"]],
+    ["Vision", ["Vision-language models", "Multimodal embeddings", "Remote sensing"]],
+    ["Inference", ["Causal machine learning", "Small-area estimation", "Conformal prediction"]],
+    ["Evaluation", ["Source-disjoint benchmarks", "Calibration", "Cross-model adjudication"]],
   ] as [string, string[]][],
 }
 
 export const join = {
-  line: "We are a small lab with large ambitions. If you want to work on hard AI problems that matter to the public, with real data, real users and work that is open by default, we want to hear from you.",
+  line: "A small lab with a civilisation-scale agenda. If you want unsolved problems in grounding, reasoning and evaluation, on real corpora with real users, in work meant to be open, talk to us.",
   areas: [
-    "Computer vision and remote sensing",
-    "Imaging science: hyperspectral, X-ray and CT",
-    "3D reconstruction and neural rendering",
-    "Causal machine learning and multi-agent simulation",
-    "Language models, knowledge graphs and evaluation",
+    "Information extraction and knowledge graphs",
+    "Evaluation, calibration and uncertainty",
+    "Causal inference and computational economics",
+    "Multimodal learning and digital art history",
+    "Human-AI interaction and accessibility",
   ],
   partners:
-    "Museums, archives and libraries with collections to open up. Universities, statistics offices and researchers with questions to ask. Funders who back public-benefit AI.",
+    "Museums, archives and libraries with corpora to unlock. Universities and statistics offices with questions current tools cannot answer. Funders who want public-benefit AI infrastructure to exist.",
 }

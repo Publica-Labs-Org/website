@@ -2,11 +2,9 @@ import { Experience } from "@/components/Experience"
 import { GraphInspector } from "@/components/GraphInspector"
 import { Mark } from "@/components/Mark"
 import { LitText, Words } from "@/components/Words"
-import { graphAsOf, graphStats } from "@/content/graph"
 import { about, approach, art, economics, hero, history, join, type LabProject, type Pair } from "@/content/lab"
-import places from "@/content/places.json"
 import { appStoreURL, projects } from "@/content/projects"
-import { photoPage, photoURL, site } from "@/content/site"
+import { site } from "@/content/site"
 
 const sections = [
   { id: "about", label: "About" },
@@ -14,9 +12,6 @@ const sections = [
   { id: "approach", label: "Approach" },
   { id: "contact", label: "Join" },
 ]
-
-/** Large figures are shown to the thousand below, with a plus. */
-const floor = (n: number, step: number) => Math.floor(n / step) * step
 
 /** A field's projects, numbered H.01, E.01, A.01. */
 function Projects({ items, field }: { items: LabProject[]; field: string }) {
@@ -34,11 +29,13 @@ function Projects({ items, field }: { items: LabProject[]; field: string }) {
           </div>
           <h4>{project.name}</h4>
           <p>{project.line}</p>
-          <ul className="tags caps" aria-label="Methods">
-            {project.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
+          {project.tags.length > 0 && (
+            <ul className="tags caps" aria-label="Methods">
+              {project.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
     </ol>
@@ -63,31 +60,18 @@ function Pairs({ items, field }: { items: Pair[]; field?: string }) {
   )
 }
 
-function Chips({ items, label }: { items: string[]; label: string }) {
-  return (
-    <ul className="chips caps reveal" aria-label={label}>
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  )
-}
 
-function Stat({ value, step, label }: { value: number; step: number; label: string }) {
-  const shown = floor(value, step)
+function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div>
       <dt>{label}</dt>
-      <dd>
-        <span data-count={shown}>{shown.toLocaleString("en-GB")}</span>+
-      </dd>
+      <dd>{value}</dd>
     </div>
   )
 }
 
 export default function Home() {
   const sitesee = projects.find((project) => project.slug === "sitesee")!
-  const photo = sitesee.photo!
 
   return (
     <>
@@ -114,9 +98,8 @@ export default function Home() {
       <main id="content">
         {/* ---------- Hero ---------- */}
         <section className="hero" id="top" data-stage="hero" data-name="Publica Labs">
-          <p className="kicker caps reveal">{hero.kicker}</p>
           <h1 className="hero-title split">
-            <Words lines={["Taking on hard problems", "in the humanities,", "*for the public.*"]} />
+            <Words lines={["Machine intelligence", "for the human world,", "*in public.*"]} />
           </h1>
           <div className="hero-foot">
             <p className="hero-lede reveal">{hero.lede}</p>
@@ -138,9 +121,6 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <p className="about-note reveal">
-            The name comes from the Latin <em>publica</em>: public things, what belongs to everyone.
-          </p>
         </section>
 
         <div className="marquee" aria-hidden="true" data-marquee>
@@ -159,48 +139,29 @@ export default function Home() {
           <section className="field field-left" id="history" data-stage="history" data-name="History">
             <div className="column">
               <p className="label caps reveal">
-                <span>02</span>History · <em className="on">Live</em>
+                <span>02</span>History · <em className="on">Vision</em>
               </p>
               <h2 className="field-title split">
-                <Words lines={["A graph of", "*world history.*"]} />
+                <Words lines={["The complete graph", "*of the past.*"]} />
               </h2>
               <p className="field-line reveal">{history.lede}</p>
+              <p className="small-head caps reveal">The vision · 2030</p>
               <dl className="stats stats-grid reveal">
-                <Stat value={graphStats.claims} step={1000} label="Verified claims" />
-                <Stat value={graphStats.entities} step={1000} label="Linked entities" />
-                <Stat value={graphStats.sources} step={1000} label="Cited sources" />
-                <Stat value={places.places.length} step={100} label="Places" />
+                <Stat value="10B+" label="Grounded claims" />
+                <Stat value="1B+" label="Source documents" />
+                <Stat value="500M+" label="Linked entities" />
+                <Stat value="5,000+" label="Years of record" />
               </dl>
-              <p className="note caps reveal">
-                <i aria-hidden="true" /> Live figures, {graphAsOf}. {places.countries} countries, {graphStats.themes} themes. Each bright point on the globe is a
-                place in the graph.
-              </p>
 
               <h3 className="small-head caps reveal">Projects</h3>
               <Projects items={history.projects} field="H" />
 
-              <figure className="plate">
-                <div className="plate-frame">
-                  <img
-                    src={photoURL(photo, 1280)}
-                    srcSet={`${photoURL(photo, 960)} 960w, ${photoURL(photo, 1280)} 1280w, ${photoURL(photo, 1920)} 1920w`}
-                    sizes="(min-width: 900px) 46vw, 92vw"
-                    alt={photo.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption className="caps">
-                  {photo.place}. Photograph: <a href={photoPage(photo)}>{photo.credit}</a>, {photo.license}
-                </figcaption>
-              </figure>
-
               <GraphInspector />
 
-              <h3 className="small-head caps reveal">How the graph is built</h3>
-              <Pairs items={history.threads} />
+              <h3 className="small-head caps reveal">Target architecture · 2030</h3>
+              <Pairs items={history.threads} field="L" />
 
-              <h3 className="small-head caps reveal">Built for discovery</h3>
+              <h3 className="small-head caps reveal">What it unlocks</h3>
               <p className="field-line field-line-small reveal">{history.discovery}</p>
               <ul className="audiences">
                 {history.audiences.map(([title, line]) => (
@@ -237,26 +198,24 @@ export default function Home() {
                 <span>03</span>Economics · Research
               </p>
               <h2 className="field-title split">
-                <Words lines={["Economies,", "*in motion.*"]} />
+                <Words lines={["Causality,", "*with provenance.*"]} />
               </h2>
               <p className="field-line reveal">{economics.lede}</p>
 
               <figure className="chain reveal">
-                <ol aria-label="Event model, from an event to its effects">
+                <ol aria-label="From an event to its effects">
                   {economics.chain.map((step) => (
                     <li key={step} className="caps">
                       {step}
                     </li>
                   ))}
                 </ol>
-                <figcaption className="caps">Event model · schematic</figcaption>
+                <figcaption className="caps">From an event to its effects · schematic</figcaption>
               </figure>
 
               <h3 className="small-head caps reveal">Projects</h3>
               <Projects items={economics.projects} field="E" />
 
-              <h3 className="small-head caps reveal">Methods</h3>
-              <Chips items={economics.methods} label="Methods" />
             </div>
           </section>
 
@@ -267,7 +226,7 @@ export default function Home() {
                 <span>04</span>Art · Research
               </p>
               <h2 className="field-title split">
-                <Words lines={["Art you can", "*step inside.*"]} />
+                <Words lines={["The topology", "*of art.*"]} />
               </h2>
               <p className="field-line reveal">{art.lede}</p>
               <p className="note caps reveal">
@@ -278,8 +237,6 @@ export default function Home() {
               <h3 className="small-head caps reveal">Projects</h3>
               <Projects items={art.projects} field="A" />
 
-              <h3 className="small-head caps reveal">Methods</h3>
-              <Chips items={art.methods} label="Methods" />
             </div>
           </section>
         </div>
@@ -291,7 +248,7 @@ export default function Home() {
               <span>05</span>Approach
             </p>
             <h2 className="field-title split">
-              <Words lines={["Hard problems,", "*honest answers.*"]} />
+              <Words lines={["Frontier methods,", "*falsifiable results.*"]} />
             </h2>
             <p className="field-line reveal">{approach.lede}</p>
             <ol className="principles">
@@ -324,7 +281,7 @@ export default function Home() {
           </div>
 
           <div className="stack">
-            <h3 className="small-head caps reveal">The stack</h3>
+            <h3 className="small-head caps reveal">Technical stack</h3>
             <dl>
               {approach.stack.map(([layer, items]) => (
                 <div key={layer} className="reveal">
@@ -348,7 +305,7 @@ export default function Home() {
             <span>06</span>Join
           </p>
           <h2 className="contact-title split">
-            <Words lines={["Build with us."]} />
+            <Words lines={["Build the substrate."]} />
           </h2>
           <p className="contact-line reveal">{join.line}</p>
           <div className="join">
@@ -376,9 +333,9 @@ export default function Home() {
 
           <footer className="colophon caps">
             <p>
-              <strong>{site.name}</strong> — AI for public benefit.
+              <strong>{site.name}</strong> — public-benefit AI research.
             </p>
-            <p>Photographs and paintings from Wikimedia Commons, credited where shown.</p>
+            <p>Painting from Wikimedia Commons, credited where shown.</p>
             <a href="#top">Back to top ↑</a>
           </footer>
         </section>

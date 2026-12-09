@@ -33,14 +33,12 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const smooth = (v: number) => v * v * (3 - 2 * v)
 
 /**
- * Everything that moves: the preloader, smooth scrolling, the field of light, the pointer,
+ * Everything that moves: smooth scrolling, the field of light, the pointer,
  * words that rise into place, the lit paragraph, counters, the marquee and the readout.
  * Without JavaScript none of it runs and the page reads as plain text.
  */
 export function Experience() {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const count = useRef<HTMLSpanElement>(null)
-  const bar = useRef<HTMLElement>(null)
   const hudIndex = useRef<HTMLSpanElement>(null)
   const hudName = useRef<HTMLSpanElement>(null)
   const hudPct = useRef<HTMLSpanElement>(null)
@@ -57,7 +55,6 @@ export function Experience() {
 
     /* ---------- smooth scrolling ---------- */
     const lenis = motion ? new Lenis({ autoRaf: false, anchors: true, lerp: 0.085, wheelMultiplier: 0.9 }) : null
-    if (lenis && root.classList.contains("preload")) lenis.stop()
 
     /* ---------- sections ---------- */
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-stage]"))
@@ -76,48 +73,23 @@ export function Experience() {
     measure()
 
     /* ---------- the field of light ---------- */
-    let ready = 0 // 0 nothing, 0.5 module, 1 built
     const start = async () => {
       if (!canvas.current) return
       try {
         const { Scene } = await import("./scene/Scene")
         if (!alive) return
-        ready = 0.5
         const small = window.innerWidth <= 760 || (navigator.hardwareConcurrency || 8) <= 4
         scene = new Scene(canvas.current, { count: small ? 36000 : 82000, motion })
         await scene.load()
         if (!alive) return scene.dispose()
-        ready = 1
         root.classList.add("has-scene")
         measure()
+        scene.arrive()
       } catch {
-        ready = 1
         root.classList.add("no-webgl")
       }
     }
     start()
-
-    /* ---------- preloader ---------- */
-    const began = performance.now()
-    let shown = 0
-    let done = !root.classList.contains("preload")
-    const finish = () => {
-      if (done) return
-      done = true
-      root.classList.add("leaving", "loaded")
-      root.classList.remove("preload")
-      setTimeout(() => root.classList.remove("leaving"), 1500)
-      lenis?.start()
-      if (location.hash) {
-        const target = document.querySelector(location.hash)
-        if (target instanceof HTMLElement) lenis?.scrollTo(target, { immediate: true })
-      }
-      setTimeout(() => scene?.arrive(), 150)
-    }
-    if (done) {
-      root.classList.add("loaded")
-      // no preloader (reduced motion): the field still arrives when it is built
-    }
 
     /* ---------- pointer ---------- */
     const pointer = { x: -100, y: -100, rx: -100, ry: -100, on: false }
@@ -178,8 +150,8 @@ export function Experience() {
       },
       { rootMargin: "0px 0px -8% 0px" },
     )
-    for (const el of document.querySelectorAll(".reveal, .split, .plate")) {
-      // the opening screen is shown whole; its pieces wait only for the preloader
+    for (const el of document.querySelectorAll(".reveal, .split")) {
+      // the opening screen is shown whole, at once
       if (el.closest(".hero")) el.classList.add("in")
       else io.observe(el)
     }
@@ -195,9 +167,8 @@ export function Experience() {
       }
     }
 
-    /* ---------- lit paragraph, photo plate, pipeline, marquee ---------- */
+    /* ---------- lit paragraph, pipeline, marquee ---------- */
     const lit = Array.from(document.querySelectorAll<HTMLElement>("[data-lit]"))
-    const plates = Array.from(document.querySelectorAll<HTMLElement>(".plate"))
     const pipeline = document.querySelector<HTMLElement>("[data-pipeline]")
     const marquee = document.querySelector<HTMLElement>("[data-marquee] .marquee-track")
     let marqueeX = 0
@@ -209,17 +180,6 @@ export function Experience() {
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
       lenis?.raf(now)
-
-      // preloader count: never ahead of what has actually loaded, never faster than 1.6 s
-      if (!done) {
-        const timeP = clamp((now - began) / 1600)
-        const goal = Math.min(timeP, 0.15 + ready * 0.85)
-        shown += (goal - shown) * (1 - Math.pow(0.002, dt))
-        if (goal >= 1 && shown > 0.995) shown = 1
-        if (count.current) count.current.textContent = String(Math.round(shown * 100)).padStart(3, "0")
-        if (bar.current) bar.current.style.transform = `scaleX(${shown})`
-        if (shown >= 1 || now - began > 7000) finish()
-      }
 
       const y = lenis ? lenis.scroll : window.scrollY
       const center = y + vh / 2
@@ -296,12 +256,6 @@ export function Experience() {
         const p = clamp((vh * 0.82 - r.top) / (r.height + vh * 0.3))
         el.style.setProperty("--p", p.toFixed(4))
       }
-      // photo drifts inside its frame
-      for (const el of plates) {
-        const r = el.getBoundingClientRect()
-        const p = clamp((vh - r.top) / (vh + r.height))
-        el.style.setProperty("--drift", ((p - 0.5) * 2).toFixed(4))
-      }
       // pipeline rail fills as you pass
       if (pipeline) {
         const r = pipeline.getBoundingClientRect()
@@ -360,20 +314,6 @@ export function Experience() {
       <canvas ref={canvas} className="stage" aria-hidden="true" />
       <div className="veil" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
-
-      <div className="preloader" aria-hidden="true">
-        <svg className="preloader-mark" viewBox="0 0 32 32" width="72" height="72">
-          <path d="M8 9.5h16v2H8z M10 13h3v9h-3z M14.5 13h3v9h-3z M19 13h3v9h-3z M7 23.5h18v2H7z" pathLength={1} />
-        </svg>
-        <p className="preloader-name caps">Publica Labs</p>
-        <p className="preloader-line caps">Opening the lab</p>
-        <span className="preloader-count" ref={count}>
-          000
-        </span>
-        <span className="preloader-bar">
-          <i ref={bar} />
-        </span>
-      </div>
 
       <div className="hud caps" aria-hidden="true">
         <span ref={hudIndex}>00 / 06</span>

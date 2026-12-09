@@ -1,13 +1,16 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { claims, graphPlace } from "@/content/graph"
+import { graphPlaces } from "@/content/graph"
 
 /**
  * The history graph, drawn whole: every published place, the people, orders and owners those
  * places share, their facts and their themes, laid out once by scripts/build-graph.mjs. It opens
- * on the whole graph, then flies to Rievaulx Abbey and steps through its claims, each with the
+ * on the whole graph, then flies to Rievaulx Abbey and steps through its claims; the other places
+ * can be chosen beside it. Each claim has the
  * passage it was checked against. Hover names a dot; choosing one flies to it.
+ * Drag to move around; pinch, double-click, ⌘ or Ctrl with the wheel, or the buttons to zoom.
+ * A plain wheel still scrolls the page.
  */
 
 const PLACE = 0
@@ -32,6 +35,7 @@ type Graph = {
   focus: number
   claims: number[]
   meta: Meta
+  targets: { focus: number; claims: number[] }[] // the dots for each of graphPlaces
 }
 
 async function load(): Promise<Graph> {
@@ -75,7 +79,18 @@ async function load(): Promise<Graph> {
     return Uint32Array.from(list)
   })
   const { names, focus, claims: claimNodes, ...counts } = meta
-  return { n, x, y, kind, degree, a, b, start, next, byKind, names: new Map(names as [number, string][]), focus, claims: claimNodes, meta: counts }
+  // each place flies to its own dot; its claims borrow the dots linked to it, topped up with spare facts
+  const named = names as [number, string][]
+  const targets = graphPlaces.map((place, at) => {
+    if (at === 0) return { focus, claims: claimNodes }
+    const found = named.find(([i, name]) => kind[i] === PLACE && name === place.name)
+    const dot = found ? found[0] : focus
+    const dots = new Set<number>()
+    for (let j = start[dot]; j < start[dot + 1] && dots.size < place.claims.length; j++) if (next[j] !== dot) dots.add(next[j])
+    for (let j = 0; dots.size < place.claims.length && j < byKind[FACT].length; j++) dots.add(byKind[FACT][j])
+    return { focus: dot, claims: [...dots] }
+  })
+  return { n, x, y, kind, degree, a, b, start, next, byKind, names: new Map(named), focus, claims: claimNodes, meta: counts, targets }
 }
 
 /** "#5cc8ff" or "rgb(92, 200, 255)" as [r, g, b], through the canvas's own colour parser. */
@@ -93,14 +108,19 @@ const format = (n: number) => n.toLocaleString("en-GB")
 type Mode = { kind: "whole" } | { kind: "focus" } | { kind: "node"; i: number }
 
 export function GraphInspector() {
+  const [at, setAt] = useState(0)
   const [active, setActive] = useState(0)
   const [held, setHeld] = useState(false)
   const [mode, setMode] = useState<Mode>({ kind: "whole" })
   const [meta, setMeta] = useState<Meta | null>(null)
   const [visible, setVisible] = useState(false)
+  const { name: placeName, claims } = graphPlaces[at]
   const root = useRef<HTMLElement>(null)
+  const view = useRef({ x: 0, y: 0, k: 1 }) // the reader's own pan and zoom, on top of the camera
+  const zoomBy = useRef<(factor: number) => void>(() => {})
   const canvas = useRef<HTMLCanvasElement>(null)
-  const live = useRef({ active: 0, mode: { kind: "whole" } as Mode, visible: false, touched: false })
+  const live = useRef({ at: 0, active: 0, mode: { kind: "whole" } as Mode, visible: false, touched: false })
+  live.current.at = at
   live.current.active = active
   live.current.mode = mode
   live.current.visible = visible
@@ -119,12 +139,12 @@ export function GraphInspector() {
     return () => io.disconnect()
   }, [])
 
-  // step through the claims while Rievaulx is shown, until the reader chooses one
+  // step through the claims while a place is shown, until the reader chooses one
   useEffect(() => {
     if (held || !visible || mode.kind !== "focus" || matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const timer = window.setInterval(() => setActive((i) => (i + 1) % claims.length), 4200)
     return () => window.clearInterval(timer)
-  }, [held, visible, mode.kind])
+  }, [held, visible, mode.kind, claims.length])
 
   // load the graph when the section comes near, then draw it while it is in view
   useEffect(() => {
@@ -145,11 +165,13 @@ export function GraphInspector() {
     const rgba = (c: [number, number, number], a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`
 
     const cam = { x: 0, y: 0, k: 1 }
+    const user = view.current
     let blend = 0 // 0 the graph as laid out, 1 Rievaulx's claims spread round it
     let angle = 0
     let spin = reduce ? 0 : 0.00022
     let born = -1 // when the dots began to spread out
     let hover = -1
+    let shownAt = 0
     let sx = new Float32Array(0)
     let sy = new Float32Array(0)
     const seed = (i: number) => {
@@ -174,7 +196,7 @@ export function GraphInspector() {
       const narrow = W < 560
       const rx = narrow ? W * 0.3 : Math.min(W * 0.3, 250)
       const ry = narrow ? H * 0.31 : Math.min(H * 0.32, 160)
-      const t = -Math.PI / 2 + ((c + 0.5) / claims.length) * Math.PI * 2
+      const t = -Math.PI / 2 + ((c + 0.5) / graphPlaces[live.current.at].claims.length) * Math.PI * 2
       return { dx: Math.cos(t) * rx, dy: Math.sin(t) * ry, cos: Math.cos(t), sin: Math.sin(t) }
     }
 
@@ -193,6 +215,12 @@ export function GraphInspector() {
       frame = 0
       if (!graph || cancelled) return
       const g = graph
+      const { name: placeName, claims } = graphPlaces[live.current.at]
+      if (shownAt !== live.current.at) {
+        shownAt = live.current.at
+        Object.assign(g, g.targets[shownAt])
+        blend = 0 // the claims spread out afresh
+      }
       const S = Math.min(W, H) * 0.48
       const mode = live.current.mode
       if (born < 0) born = reduce ? now - 1e6 : now
@@ -203,7 +231,9 @@ export function GraphInspector() {
       }
 
       // the camera eases towards what is chosen; the whole graph turns slowly
-      spin += ((mode.kind === "whole" && !reduce ? 0.00022 : 0) - spin) * 0.04
+      const moved = user.x !== 0 || user.y !== 0 || user.k !== 1
+      if (moved) spin = 0 // the graph holds still while the reader looks around
+      else spin += ((mode.kind === "whole" && !reduce ? 0.00022 : 0) - spin) * 0.04
       angle += spin
       const cos = Math.cos(angle)
       const sin = Math.sin(angle)
@@ -230,7 +260,7 @@ export function GraphInspector() {
       cam.y += (ty - cam.y) * ease
       cam.k = Math.exp(Math.log(cam.k) + (Math.log(tk) - Math.log(cam.k)) * ease)
       blend += ((mode.kind === "focus" ? 1 : 0) - blend) * (reduce ? 1 : 0.045)
-      const z = cam.k * S
+      const z = cam.k * S * user.k
 
       // project every dot; the first time, the dots spread out from the middle
       if (sx.length !== g.n) {
@@ -245,8 +275,8 @@ export function GraphInspector() {
         const grow = 0.04 + 0.96 * (1 - Math.pow(1 - p, 3))
         const rx = (g.x[i] * cos - g.y[i] * sin) * grow
         const ry = (g.x[i] * sin + g.y[i] * cos) * grow
-        sx[i] = W / 2 + (rx - cam.x) * z
-        sy[i] = H / 2 + (ry - cam.y) * z
+        sx[i] = W / 2 + user.x + (rx - cam.x) * z
+        sy[i] = H / 2 + user.y + (ry - cam.y) * z
       }
       const fx = sx[g.focus]
       const fy = sy[g.focus]
@@ -254,8 +284,8 @@ export function GraphInspector() {
       if (b > 0.001) {
         g.claims.forEach((i, c) => {
           const s = spread(c)
-          sx[i] += (fx + s.dx - sx[i]) * b
-          sy[i] += (fy + s.dy - sy[i]) * b
+          sx[i] += (fx + s.dx * user.k - sx[i]) * b
+          sy[i] += (fy + s.dy * user.k - sy[i]) * b
         })
       }
 
@@ -292,7 +322,7 @@ export function GraphInspector() {
       }
 
       // dots, a batch for each kind
-      const zs = Math.min(W < 560 ? 1.35 : 1.8, 0.7 + 0.2 * Math.sqrt(cam.k))
+      const zs = Math.min(W < 560 ? 1.35 : 1.8, 0.7 + 0.2 * Math.sqrt(cam.k * user.k))
       const styles: [number, string, number, number][] = [
         [FACT, rgba(ink, 0.36 * fade), 0.7, 0.1],
         [PLACE, rgba(accent, 0.9 * fade), 1.2, 0.28],
@@ -327,7 +357,7 @@ export function GraphInspector() {
       }
       ctx.stroke()
 
-      // Rievaulx and its claims
+      // the chosen place and its claims
       if (b > 0.01) {
         const on = live.current.active
         g.claims.forEach((i, c) => {
@@ -352,7 +382,7 @@ export function GraphInspector() {
         ctx.beginPath()
         ctx.arc(fx, fy, 6.5, 0, Math.PI * 2)
         ctx.fill()
-        label(graphPlace.name, fx, fy - 32, "center", rgba(ink, b), 13.5)
+        label(placeName, fx, fy - 32, "center", rgba(ink, b), 13.5)
         g.claims.forEach((i, c) => {
           const s = spread(c)
           ctx.beginPath()
@@ -431,8 +461,77 @@ export function GraphInspector() {
       }
       return best
     }
+    /** Zooms about a point of the canvas, which stays where it is. */
+    const zoom = (factor: number, x = W / 2, y = H / 2) => {
+      const k = Math.min(14, Math.max(0.35, user.k * factor))
+      const f = k / user.k
+      user.x = x - W / 2 - (x - W / 2 - user.x) * f
+      user.y = y - H / 2 - (y - H / 2 - user.y) * f
+      user.k = k
+      live.current.touched = true // no automatic flight once the reader takes over
+      run()
+    }
+    zoomBy.current = zoom
+
+    // one pointer drags, two pinch
+    const pointers = new Map<number, [number, number]>()
+    let travelled = 0
+    const spreadOf = () => {
+      const [p, q] = [...pointers.values()]
+      return { d: Math.hypot(p[0] - q[0], p[1] - q[1]), x: (p[0] + q[0]) / 2, y: (p[1] + q[1]) / 2 }
+    }
+    const onDown = (event: PointerEvent) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return
+      if (!pointers.size) travelled = 0
+      const [x, y] = point(event)
+      pointers.set(event.pointerId, [x, y])
+      element.setPointerCapture(event.pointerId)
+    }
+    const onUp = (event: PointerEvent) => {
+      pointers.delete(event.pointerId)
+      element.style.cursor = "grab"
+    }
+    const onWheel = (event: WheelEvent) => {
+      // a trackpad pinch arrives as a wheel with Ctrl held; a plain wheel is left to the page
+      if (!event.ctrlKey && !event.metaKey) return
+      event.preventDefault()
+      event.stopPropagation()
+      const [x, y] = point(event)
+      zoom(Math.exp(-Math.max(-60, Math.min(60, event.deltaY)) * 0.01), x, y)
+    }
+    const onDouble = (event: MouseEvent) => {
+      const [x, y] = point(event)
+      zoom(1.8, x, y)
+    }
+    element.addEventListener("pointerdown", onDown)
+    element.addEventListener("pointerup", onUp)
+    element.addEventListener("pointercancel", onUp)
+    element.addEventListener("wheel", onWheel, { passive: false })
+    element.addEventListener("dblclick", onDouble)
+
     const onMove = (event: PointerEvent) => {
       const [x, y] = point(event)
+      const last = pointers.get(event.pointerId)
+      if (last) {
+        const before = pointers.size > 1 ? spreadOf() : null
+        pointers.set(event.pointerId, [x, y])
+        travelled += Math.hypot(x - last[0], y - last[1])
+        if (before) {
+          const after = spreadOf()
+          travelled += 10
+          user.x += after.x - before.x
+          user.y += after.y - before.y
+          if (before.d > 0) zoom(after.d / before.d, after.x, after.y)
+        } else if (travelled > 4) {
+          user.x += x - last[0]
+          user.y += y - last[1]
+          live.current.touched = true
+          hover = -1
+          element.style.cursor = "grabbing"
+          run()
+        }
+        return
+      }
       const c = claimAt(x, y)
       if (c >= 0) {
         hover = -1
@@ -441,12 +540,13 @@ export function GraphInspector() {
         return
       }
       hover = nearest(x, y)
-      element.style.cursor = hover >= 0 ? "pointer" : "default"
+      element.style.cursor = hover >= 0 ? "pointer" : "grab"
     }
     const onLeave = () => {
       hover = -1
     }
     const onClick = (event: MouseEvent) => {
+      if (travelled > 4) return // the end of a drag
       const [x, y] = point(event)
       const c = claimAt(x, y)
       if (c >= 0) return choose(c)
@@ -454,6 +554,7 @@ export function GraphInspector() {
       if (i < 0 || !graph) return
       live.current.touched = true
       setHeld(true)
+      if (i !== graph.focus) Object.assign(user, { x: 0, y: 0, k: 1 })
       setMode(i === graph.focus ? { kind: "focus" } : { kind: "node", i })
     }
     element.addEventListener("pointermove", onMove)
@@ -488,6 +589,11 @@ export function GraphInspector() {
       element.removeEventListener("pointermove", onMove)
       element.removeEventListener("pointerleave", onLeave)
       element.removeEventListener("click", onClick)
+      element.removeEventListener("pointerdown", onDown)
+      element.removeEventListener("pointerup", onUp)
+      element.removeEventListener("pointercancel", onUp)
+      element.removeEventListener("wheel", onWheel)
+      element.removeEventListener("dblclick", onDouble)
     }
     // the drawing reads what changes through `live`, so it is set up once
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -495,6 +601,7 @@ export function GraphInspector() {
 
   const pick = (next: Mode) => {
     live.current.touched = true
+    Object.assign(view.current, { x: 0, y: 0, k: 1 })
     if (next.kind === "whole") setHeld(true)
     setMode(next)
   }
@@ -502,7 +609,7 @@ export function GraphInspector() {
   return (
     <figure className="inspector reveal" ref={root}>
       <figcaption className="inspector-head caps">
-        <span>Inside the graph</span>
+        <span>Inside today’s graph</span>
         <span>{meta ? `${format(meta.nodes)} nodes · ${format(meta.links)} links` : "Loading the graph"}</span>
       </figcaption>
 
@@ -520,8 +627,32 @@ export function GraphInspector() {
           <button type="button" className="caps" aria-pressed={mode.kind === "whole"} onClick={() => pick({ kind: "whole" })}>
             Whole graph
           </button>
-          <button type="button" className="caps" aria-pressed={mode.kind === "focus"} onClick={() => pick({ kind: "focus" })}>
-            {graphPlace.name}
+          {graphPlaces.map((place, i) => (
+            <button
+              key={place.name}
+              type="button"
+              className="caps"
+              aria-pressed={mode.kind === "focus" && i === at}
+              onClick={() => {
+                setAt(i)
+                setActive(0)
+                setHeld(false)
+                pick({ kind: "focus" })
+              }}
+            >
+              {place.tab}
+            </button>
+          ))}
+        </div>
+        <div className="graph-zoom">
+          <button type="button" aria-label="Zoom in" onClick={() => zoomBy.current(1.5)}>
+            +
+          </button>
+          <button type="button" aria-label="Zoom out" onClick={() => zoomBy.current(1 / 1.5)}>
+            −
+          </button>
+          <button type="button" aria-label="Reset the view" onClick={() => pick(mode.kind === "node" ? { kind: "whole" } : mode)}>
+            ⟲
           </button>
         </div>
         <ul className="graph-legend caps" aria-hidden="true">
@@ -533,7 +664,7 @@ export function GraphInspector() {
       </div>
 
       <div className="inspector-side">
-        <div className="claim-picks" role="group" aria-label={`Claims about ${graphPlace.name}`}>
+        <div className="claim-picks" role="group" aria-label={`Claims about ${placeName}`}>
           {claims.map((claim, i) => (
             <button key={claim.node} type="button" className="caps" aria-pressed={i === active} onClick={() => choose(i)}>
               {claim.node}
@@ -564,17 +695,18 @@ export function GraphInspector() {
                   </div>
                 )}
                 <div>
-                  <dt>Certainty</dt>
+                  <dt>Epistemic status</dt>
                   <dd className={claim.certainty === "disputed" ? "disputed" : undefined}>{claim.certainty}</dd>
                 </div>
               </dl>
               <blockquote className="claim-evidence">
-                <span className="caps">Evidence</span>“{claim.evidence}”
+                <span className="caps">Source span</span>“{claim.evidence}”
               </blockquote>
               <ul className="claim-checks caps">
-                <li>Passage matched word for word</li>
-                <li>Entities resolved</li>
-                <li>Second model: accepted</li>
+                <li>Verbatim span attribution</li>
+                <li>Entity linking</li>
+                <li>Schema and temporal constraints</li>
+                <li>Cross-model adjudication: entailed</li>
               </ul>
             </div>
           ))}
