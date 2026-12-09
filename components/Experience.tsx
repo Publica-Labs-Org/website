@@ -167,10 +167,10 @@ export function Experience() {
       }
     }
 
-    /* ---------- lit paragraph, pipeline, marquee ---------- */
+    /* ---------- lit paragraph, marquee ---------- */
     const lit = Array.from(document.querySelectorAll<HTMLElement>("[data-lit]"))
-    const pipeline = document.querySelector<HTMLElement>("[data-pipeline]")
     const marquee = document.querySelector<HTMLElement>("[data-marquee] .marquee-track")
+    const band = document.querySelector<HTMLElement>("[data-marquee]")
     let marqueeX = 0
 
     /* ---------- each frame ---------- */
@@ -219,13 +219,20 @@ export function Experience() {
       const A = stageOf(sections[from].dataset.stage)
       const B = stageOf(sections[to].dataset.stage)
       const spinOf = (i: number) => (center - (tops[i] + heights[i] / 2)) / vh
+      // the field of light steps back while the marquee crosses the screen, so the words read on dark
+      let dim = 0
+      if (band) {
+        const r = band.getBoundingClientRect()
+        const edge = vh * 0.25
+        dim = smooth(clamp((vh - r.top) / edge) * clamp(r.bottom / edge))
+      }
       if (scene) {
         scene.setForm(A.shape, B.shape, from === to ? 0 : mix, spinOf(from), spinOf(to))
         scene.setLayout({
           x: A.x + (B.x - A.x) * mix,
           y: A.y + (B.y - A.y) * mix,
           scale: A.scale + (B.scale - A.scale) * mix,
-          opacity: A.opacity + (B.opacity - A.opacity) * mix,
+          opacity: (A.opacity + (B.opacity - A.opacity) * mix) * (1 - 0.82 * dim),
         })
         scene.setScroll(y)
         scene.render(now)
@@ -255,11 +262,6 @@ export function Experience() {
         const r = el.getBoundingClientRect()
         const p = clamp((vh * 0.82 - r.top) / (r.height + vh * 0.3))
         el.style.setProperty("--p", p.toFixed(4))
-      }
-      // pipeline rail fills as you pass
-      if (pipeline) {
-        const r = pipeline.getBoundingClientRect()
-        pipeline.style.setProperty("--fill", clamp((vh * 0.75 - r.top) / (r.height + vh * 0.1)).toFixed(4))
       }
       // marquee runs, faster and leaning with the scroll
       if (marquee && motion) {
