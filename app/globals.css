@@ -358,15 +358,20 @@ main {
 .split .line {
   display: block;
 }
+/* Each word rises inside its own mask. The mask and the word both reach below the line,
+   so a descender (the g of "challenge") is neither masked nor left outside the gradient,
+   and a word waiting below the mask stays wholly hidden. */
 .split .w {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding: 0 0.06em 0.12em 0;
-  margin: 0 -0.06em -0.12em 0;
+  padding: 0 0.06em 0.25em 0;
+  margin: 0 -0.06em -0.25em 0;
 }
 .split .w > span {
   display: inline-block;
+  padding-bottom: 0.25em;
+  margin-bottom: -0.25em;
 }
 .split .em {
   background: linear-gradient(100deg, var(--accent) 0%, var(--accent-soft) 45%, var(--accent-light) 100%);
@@ -573,6 +578,7 @@ main {
 .anchor {
   position: absolute;
   top: 0;
+  scroll-margin-top: 96px; /* /projects/sitesee lands on the card clear of the header */
 }
 #history {
   align-items: flex-start;
@@ -908,11 +914,20 @@ main {
   flex-direction: column;
   min-width: 0;
 }
+.claim-place {
+  margin: 0;
+  padding: 16px 18px 0;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.claim-place span {
+  color: var(--text);
+}
 .claim-picks {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 16px 18px;
+  padding: 12px 18px 16px;
   border-bottom: 1px solid var(--line);
 }
 .claims {
@@ -1234,8 +1249,11 @@ main {
   #art {
     padding-top: 52vh;
   }
+  /* one column on a phone: three would run off the screen or crush the words */
   .audiences,
-  .pillars,
+  .pillars {
+    grid-template-columns: 1fr;
+  }
   .projects > li {
     padding: 18px 16px 16px;
   }
