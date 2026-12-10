@@ -76,8 +76,7 @@ html[data-field="art"] {
 }
 
 /* each section's own words keep their colour */
-main section,
-.marquee {
+main section {
   --accent: var(--lab);
   --accent-soft: var(--lab-soft);
   --accent-light: var(--lab-light);
@@ -447,8 +446,8 @@ main {
   padding: 120px var(--pad) 64px;
 }
 .hero-title {
-  font-size: clamp(42px, 5.6vw, 112px);
-  line-height: 0.98;
+  font-size: clamp(40px, 4.9vw, 98px);
+  line-height: 1;
   letter-spacing: -0.045em;
   margin: auto 0 48px;
 }
@@ -469,7 +468,7 @@ main {
 
 .about {
   min-height: 100svh;
-  padding: 28vh var(--pad) 24vh;
+  padding: 28vh var(--pad) 4vh;
 }
 .manifesto {
   font-weight: 300;
@@ -484,79 +483,63 @@ main {
   opacity: clamp(0.12, calc((var(--p, 1) * (var(--n) + 8) - var(--i)) / 8), 1);
   transition: opacity 0.2s linear;
 }
-.pillars {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  max-width: 1100px;
-  list-style: none;
-  margin: 88px 0 0;
-  padding: 0;
-}
-.pillars li {
-  padding: 22px 22px 24px;
-  border-radius: 6px;
-  background: rgb(10 10 11 / 66%);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-.pillars span {
-  color: var(--accent);
-  font-size: 11px;
-}
-.pillars strong {
-  display: block;
-  margin: 12px 0 8px;
-  font-weight: 400;
-  font-size: clamp(22px, 2vw, 28px);
-  letter-spacing: -0.02em;
-}
-.pillars p {
-  margin: 0;
-  max-width: 26em;
-  color: var(--text);
-  opacity: 0.8;
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-/* ---------- marquee ---------- */
-
-.marquee {
+/* edge to edge, fading into the page above and below */
+.convergence {
+  position: relative;
+  height: clamp(520px, 94svh, 1000px);
+  margin: 6vh calc(-1 * var(--pad)) 0;
   overflow: hidden;
-  padding: 2vh 0 8vh;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+.convergence canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.convergence ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.convergence.is-ready ul {
+  opacity: 1;
+}
+.convergence li {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font-size: clamp(9px, 0.9vw, 12px);
+  letter-spacing: 0.16em;
+  color: var(--text);
+  text-shadow: 0 0 6px #000, 0 0 12px #000;
   pointer-events: none;
 }
-.marquee-track {
-  display: flex;
-  width: max-content;
-  white-space: nowrap;
-  will-change: transform;
-  font-weight: 300;
-  font-size: clamp(80px, 13vw, 220px);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(236 230 218 / 45%);
+.convergence button {
+  position: absolute;
+  right: 18px;
+  bottom: 15%;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(7 7 8 / 60%);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--muted);
+  font-size: 10px;
+  cursor: pointer;
 }
-.marquee-track span {
-  padding-right: 0.3em;
+.convergence button:hover {
+  color: var(--text);
 }
-.marquee .m-history { -webkit-text-stroke-color: color-mix(in srgb, var(--history) 70%, transparent); }
-.marquee .m-economics { -webkit-text-stroke-color: color-mix(in srgb, var(--economics) 70%, transparent); }
-.marquee .m-art { -webkit-text-stroke-color: color-mix(in srgb, var(--art) 70%, transparent); }
-.marquee i {
-  font-style: normal;
-}
-.marquee b {
-  font-style: normal;
-  font-weight: 300;
-  font-size: 0.4em;
-  vertical-align: middle;
-  color: var(--accent);
-  -webkit-text-stroke: 0;
-  margin: 0 0.3em;
+/* nothing plays with motion turned down, so there is nothing to pause */
+@media (prefers-reduced-motion: reduce) {
+  .convergence button {
+    display: none;
+  }
 }
 
 /* ---------- the three fields ---------- */
@@ -792,19 +775,8 @@ main {
   backdrop-filter: blur(10px);
   box-shadow: inset 0 0 0 1px var(--line);
 }
-.inspector-head {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 16px;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 10.5px;
-}
-.inspector-head span:first-child {
-  color: var(--accent);
+.inspector + .projects {
+  margin-top: 56px;
 }
 .graph-stage {
   position: relative;
@@ -819,7 +791,7 @@ main {
 .graph-zoom {
   position: absolute;
   right: 12px;
-  bottom: 40px;
+  bottom: 12px;
   display: flex;
   gap: 6px;
 }
@@ -886,53 +858,16 @@ main {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.graph-legend {
-  position: absolute;
-  left: 16px;
-  bottom: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: 10px;
-  color: var(--muted);
-  text-shadow: 0 0 8px rgb(9 9 10), 0 0 3px rgb(9 9 10);
-  pointer-events: none;
-}
-.graph-legend li::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 7px;
-  border-radius: 50%;
-  vertical-align: 1px;
-}
-.graph-legend .is-place::before { background: var(--accent); }
-.graph-legend .is-shared::before { background: var(--text); }
-.graph-legend .is-fact::before { background: rgb(236 230 218 / 40%); width: 4px; height: 4px; }
-.graph-legend .is-theme::before { background: var(--accent); box-shadow: 0 0 0 2px rgb(9 9 10), 0 0 0 3px color-mix(in srgb, var(--accent) 50%, transparent); }
 .inspector-side {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-.claim-place {
-  margin: 0;
-  padding: 16px 18px 0;
-  font-size: 10.5px;
-  color: var(--muted);
-}
-.claim-place span {
-  color: var(--text);
-}
 .claim-picks {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 12px 18px 16px;
+  padding: 16px 18px;
   border-bottom: 1px solid var(--line);
 }
 .claims {
@@ -1000,21 +935,6 @@ main {
   margin-bottom: 6px;
   font-size: 10px;
   color: var(--text);
-}
-.claim-checks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: 10px;
-  color: var(--muted);
-}
-.claim-checks li::before {
-  content: "✓";
-  margin-right: 6px;
-  color: var(--accent);
 }
 
 /* ---------- approach ---------- */
@@ -1224,7 +1144,7 @@ main {
     padding: 96px 20px 32px;
   }
   .hero-title {
-    font-size: clamp(34px, 10.4vw, 56px);
+    font-size: clamp(30px, 9vw, 50px);
     margin-bottom: 32px;
     text-wrap: balance;
   }
@@ -1235,7 +1155,13 @@ main {
     display: block;
   }
   .about {
-    padding: 22vh 20px 18vh;
+    padding: 22vh 20px 4vh;
+  }
+  .convergence {
+    margin-inline: -20px;
+  }
+  .convergence li {
+    letter-spacing: 0.06em;
   }
   .field {
     min-height: 0;
@@ -1255,8 +1181,7 @@ main {
     padding-top: 52vh;
   }
   /* one column on a phone: three would run off the screen or crush the words */
-  .audiences,
-  .pillars {
+  .audiences {
     grid-template-columns: 1fr;
   }
   .projects > li {
@@ -1272,9 +1197,6 @@ main {
     min-height: min(150vw, 580px);
     border-right: 0;
     border-bottom: 1px solid var(--line);
-  }
-  .graph-legend {
-    gap: 4px 12px;
   }
   .approach {
     padding: 22vh 20px 12vh;
@@ -1292,9 +1214,6 @@ main {
   .graph-controls button,
   .claim-picks button {
     min-height: 44px;
-  }
-  .graph-zoom {
-    bottom: 56px;
   }
   .graph-zoom button {
     width: 44px;

@@ -3,6 +3,7 @@ import { GraphInspector } from "@/components/GraphInspector"
 import { Mark } from "@/components/Mark"
 import { LitText, Words } from "@/components/Words"
 import { about, approach, art, economics, hero, history, join, type LabProject } from "@/content/lab"
+import { Convergence } from "@/components/Convergence"
 import { appStoreURL, projects } from "@/content/projects"
 import { site } from "@/content/site"
 
@@ -10,18 +11,18 @@ const sections = [
   { id: "about", label: "About" },
   { id: "work", label: "Work" },
   { id: "approach", label: "Approach" },
-  { id: "contact", label: "Join" },
+  { id: "contact", label: "Contact" },
 ]
 
-/** A field's projects, numbered H.01, E.01, A.01. */
-function Projects({ items, field }: { items: LabProject[]; field: string }) {
+/** A field's projects, numbered H.01, E.01, A.01; `start` carries the numbering on from an earlier list. */
+function Projects({ items, field, start = 1 }: { items: LabProject[]; field: string; start?: number }) {
   return (
-    <ol className="projects">
+    <ol className="projects" start={start}>
       {items.map((project, i) => (
         <li key={project.name} className="reveal">
           <div className="project-head">
             <span className="caps">
-              {field}.{String(i + 1).padStart(2, "0")}
+              {field}.{String(start + i).padStart(2, "0")}
             </span>
             <span className={`status caps status-${project.status === "Live" ? "live" : project.status === "Research" ? "research" : "building"}`}>
               {project.status}
@@ -71,23 +72,12 @@ export default function Home() {
         {/* ---------- Hero ---------- */}
         <section className="hero" id="top" data-stage="hero" data-name="Publica Labs">
           <h1 className="hero-title split">
-            <Words lines={["Social science research,", "*built for the public.*"]} />
+            <Words lines={["Creating new tools,", "datasets and knowledge", "*in the social sciences.*"]} />
           </h1>
           <div className="hero-foot">
             <p className="hero-lede reveal">{hero.lede}</p>
           </div>
         </section>
-
-        <div className="marquee" aria-hidden="true" data-marquee>
-          <div className="marquee-track">
-            {Array.from({ length: 2 }).map((_, n) => (
-              <span key={n}>
-                <i className="m-history">History</i> <b>✦</b> <i className="m-economics">Economics</i> <b>✦</b> <i className="m-art">Art</i> <b>✦</b>{" "}
-                <i className="m-history">History</i> <b>✦</b> <i className="m-economics">Economics</i> <b>✦</b> <i className="m-art">Art</i> <b>✦</b>{" "}
-              </span>
-            ))}
-          </div>
-        </div>
 
         {/* ---------- About ---------- */}
         <section className="about" id="about" data-stage="about" data-name="About">
@@ -95,15 +85,7 @@ export default function Home() {
             <span>01</span>About
           </p>
           <LitText className="manifesto" text={about.manifesto} />
-          <ul className="pillars">
-            {about.pillars.map(([title, line], i) => (
-              <li key={title} className="reveal">
-                <span className="caps">{String(i + 1).padStart(2, "0")}</span>
-                <strong>{title}</strong>
-                <p>{line}</p>
-              </li>
-            ))}
-          </ul>
+          <Convergence />
         </section>
 
         <div id="work">
@@ -119,11 +101,12 @@ export default function Home() {
               <p className="field-line reveal">{history.lede}</p>
 
               <h3 className="small-head caps reveal">Projects</h3>
-              <Projects items={history.projects} field="H" />
-
+              {/* the live graph sits right under its own card, ahead of the ideas still to be built */}
+              <Projects items={history.projects.slice(0, 1)} field="H" />
               <GraphInspector />
+              <Projects items={history.projects.slice(1)} field="H" start={2} />
 
-              <h3 className="small-head caps reveal">What it could help with</h3>
+              <h3 className="small-head caps reveal">What the graph could reveal</h3>
               <p className="field-line field-line-small reveal">{history.discovery}</p>
               <ul className="audiences">
                 {history.audiences.map(([title, line]) => (
@@ -212,10 +195,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- Join ---------- */}
-        <section className="contact" id="contact" data-stage="contact" data-name="Join">
+        {/* ---------- Contact ---------- */}
+        <section className="contact" id="contact" data-stage="contact" data-name="Contact">
           <p className="label caps reveal">
-            <span>06</span>Join
+            <span>06</span>Contact
           </p>
           <h2 className="contact-title split">
             <Words lines={["Work with us."]} />

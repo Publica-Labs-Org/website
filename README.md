@@ -1,6 +1,6 @@
 # publicalabs.org
 
-The website of [Publica Labs](https://publicalabs.org), an independent research group working across the social sciences. We use AI to build apps, tools and datasets for the public.
+The website of [Publica Labs](https://publicalabs.org), an independent research initiative working across the social sciences. We use AI to connect the dots in data and build apps, tools and datasets for the public.
 
 Its first project is [SiteSee](https://getsitesee.com), a map of historical places.
 
