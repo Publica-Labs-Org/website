@@ -57,6 +57,7 @@ uniform float uAspect;
 uniform float uMotion;     // 0 when the visitor asks for reduced motion
 uniform float uSpinA;      // extra turn for each form, from scrolling through its section
 uniform float uSpinB;
+uniform float uReach;     // how far the About graph's long links have been drawn out, 0 to 1
 
 attribute vec4 aRandom;
 attribute vec4 aTemple;
@@ -65,6 +66,8 @@ attribute vec3 aRidge;
 attribute vec3 aPainting;
 attribute vec3 aPaintingColor;
 attribute vec3 aLattice;
+attribute vec4 aNet;
+attribute vec4 aNetColor;
 
 varying vec3 vColor;
 varying float vAlpha;
@@ -77,6 +80,7 @@ const vec3 ECONOMICS = vec3(0.78, 0.95, 0.21);
 const vec3 ART = vec3(1.0, 0.44, 0.57);
 const vec3 LIGHT = vec3(0.94, 0.89, 0.8);
 const vec3 COOL = vec3(0.46, 0.43, 0.39);
+const vec3 INK = vec3(0.93, 0.9, 0.85);
 
 ${noise}
 
@@ -106,20 +110,50 @@ void form(float id, float spin, out vec3 p, out vec3 c, out float size, out floa
     size = 0.9 + aRandom.y * 0.6;
     alpha = 0.55 + 0.45 * shade;
   } else if (id < 1.5) {
-    // galaxy
-    float r = pow(aRandom.x, 0.55) * 3.6 + 0.08;
-    float arm = floor(aRandom.y * 3.0);
-    float spread = (aRandom.z - 0.5) * (0.35 + 0.9 / (r + 0.6));
-    float ang = arm * 2.0944 + r * 1.25 + spread - t * 0.07 / (0.5 + r * 0.4) - spin * 0.6;
-    float h = (aRandom.w - 0.5) * 0.5 * exp(-r * 0.5);
-    p = vec3(cos(ang) * r, h, sin(ang) * r);
-    p += (vec3(fract(aRandom.x * 91.7), fract(aRandom.y * 47.3), fract(aRandom.z * 23.1)) - 0.5) * 0.22 * (0.4 + r * 0.35);
-    p = rotZ(-0.35) * rotX(1.05) * p;
-    float k = clamp(r / 3.6, 0.0, 1.0);
-    c = mix(LIGHT * 1.2, ACCENT, smoothstep(0.0, 0.35, k));
-    c = mix(c, COOL, smoothstep(0.35, 0.95, k));
-    size = 0.7 + aRandom.w * 0.9 + (1.0 - k) * 0.4;
-    alpha = 0.5 + 0.5 * (1.0 - k);
+    // network: one graph turning slowly, its long links drawn out as the page scrolls
+    float kind = floor(aNet.w + 0.0005);
+    float along = fract(aNet.w) / 0.99;
+    float order = aNetColor.w;
+    vec3 node = rotX(0.3) * rotY(0.4 + t * 0.03 + spin * 0.6) * aNet.xyz;
+    p = node;
+    c = aNetColor.rgb;
+    float grow = clamp((uReach - order * 0.62) / 0.3, 0.0, 1.0);
+    grow = grow * grow * (3.0 - 2.0 * grow);
+    float head = fract(t * 0.16 + order * 1.37);
+    if (kind < 1.5) {
+      // a node; the hubs larger
+      bool core = along < 0.25;
+      size = (core ? 1.5 : 0.6) * (kind > 0.5 ? 1.7 : 1.0) + aRandom.y * 0.4;
+      alpha = core ? 0.9 : 0.3;
+    } else if (kind < 2.5) {
+      // an edge, with now and then a message running along it
+      float run = fract(t * (0.12 + order * 0.3) + order * 13.0);
+      float lit = step(0.84, order) * exp(-pow((along - run) / 0.05, 2.0)) * sin(run * 3.14159);
+      size = 0.55 + lit * 0.9;
+      alpha = 0.17 + lit * 0.7;
+    } else if (kind < 3.5) {
+      // the rings round it
+      size = 0.55;
+      alpha = 0.16;
+    } else if (kind < 4.5) {
+      // a long link, drawn as far as it has grown, with a spark travelling it
+      float shown = 1.0 - smoothstep(grow - 0.03, grow, along);
+      float spark = step(head, grow) * exp(-pow((along - head) / 0.01, 2.0)) * sin(head * 3.14159);
+      size = 0.6 + spark * 1.3;
+      alpha = 0.45 * shown + spark;
+    } else {
+      // the ends of a long link: the node lit, with a thin ring round it
+      if (along < 0.2) {
+        size = 2.4;
+        alpha = 0.9 * grow;
+      } else {
+        float a = along * 6.2831;
+        p = node + vec3(cos(a), sin(a), 0.0) * 0.07;
+        c = INK;
+        size = 0.5;
+        alpha = 0.7 * grow;
+      }
+    }
   } else if (id < 2.5) {
     // globe: Europe toward the viewer, swaying
     float turn = 0.08 + sin(t * 0.09) * 0.45 + spin * 0.55;

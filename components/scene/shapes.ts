@@ -3,14 +3,14 @@
  * One point has one place in each form; the shader moves it between them as the page scrolls.
  *
  *   0 temple   the lab's mark: three columns under a lintel, on a step
- *   1 galaxy   the record: more than anyone can read
+ *   1 network  About: the record as one graph, with long links reaching across it
  *   2 globe    History: the land, with places across it brighter
  *   3 ridges   Economics: a landscape of lines (drawn in the shader)
  *   4 painting Art: Monet's Impression, Sunrise, one point per sample
  *   5 lattice  Approach: order, with a check sweeping through it
  */
 
-export const SHAPES = { temple: 0, galaxy: 1, globe: 2, ridges: 3, painting: 4, lattice: 5 } as const
+export const SHAPES = { temple: 0, network: 1, globe: 2, ridges: 3, painting: 4, lattice: 5 } as const
 
 export type Targets = {
   count: number
@@ -21,6 +21,8 @@ export type Targets = {
   painting: Float32Array // vec3
   paintingColor: Float32Array // vec3
   lattice: Float32Array // vec3
+  network: Float32Array // vec4: xyz, kind + along (kind 0 node, 1 hub, 2 edge, 3 ring, 4 long link, 5 link end)
+  networkColor: Float32Array // vec4: rgb, order (which long link, or an edge's own random)
   paintingGrid: { cols: number; rows: number; width: number; height: number }
 }
 
@@ -279,11 +281,159 @@ function lattice(n: number, r: Rand): Float32Array {
   return out
 }
 
+/* ---------- 1 network ---------- */
+
+/** The colours of the social sciences, softened toward the page's bone white. */
+const HUES = ["#5cc8ff", "#c6f135", "#ff9f43", "#ff6f91", "#6c8cff", "#d68cff", "#2dd4bf", "#ffd23f", "#ff7a59", "#4ade80", "#9fd8ff", "#f472b6"].map((hex) =>
+  [1, 3, 5].map((i, k) => (parseInt(hex.slice(i, i + 2), 16) / 255) * 0.62 + [0.93, 0.9, 0.85][k] * 0.38),
+)
+const INK = [0.93, 0.9, 0.85]
+const GOLD = [0.94, 0.8, 0.47]
+
+/**
+ * A graph of nodes gathered round eighteen themes on a sphere, each tied to its nearest
+ * neighbours, with the lines drawn as strings of points; three faint rings round it; and a few
+ * long links bowed out between distant parts, which the page draws out as it scrolls.
+ */
+function network(n: number, r: Rand, wide: boolean) {
+  const R = 1.75
+  const THEMES = 18
+  const gauss = () => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(2 * Math.PI * r())
+  const pick = (k: number) => Math.floor(r() * k)
+
+  const nodes = wide ? 1200 : 600
+  const at = new Float32Array(nodes * 3)
+  const tint = new Uint8Array(nodes)
+  const theme = new Uint8Array(nodes)
+  const hub = new Uint8Array(nodes)
+  const centres = Array.from({ length: THEMES }, (_, k) => {
+    const y = 1 - (2 * (k + 0.5)) / THEMES
+    const s = Math.sqrt(1 - y * y)
+    const a = k * 2.399963
+    return [Math.cos(a) * s * 0.82, y * 0.82, Math.sin(a) * s * 0.82]
+  })
+  for (let i = 0; i < nodes; i++) {
+    tint[i] = i % HUES.length
+    theme[i] = pick(THEMES)
+    const c = centres[theme[i]]
+    for (let k = 0; k < 3; k++) at[i * 3 + k] = (c[k] + gauss() * 0.12) * R
+    hub[i] = r() < 0.022 ? 1 : 0
+  }
+
+  // each node tied to its two nearest neighbours in the same theme, and spokes from the hubs
+  const members: number[][] = []
+  for (let i = 0; i < nodes; i++) (members[theme[i]] ||= []).push(i)
+  const gap = (a: number, b: number) => Math.hypot(at[a * 3] - at[b * 3], at[a * 3 + 1] - at[b * 3 + 1], at[a * 3 + 2] - at[b * 3 + 2])
+  const edges: [number, number][] = []
+  for (const list of members) {
+    for (const a of list) {
+      const near = list.filter((b) => b !== a).sort((x, y) => gap(a, x) - gap(a, y))
+      for (let j = 0; j < 2 && j < near.length; j++) edges.push([a, near[j]])
+    }
+  }
+  for (let h = 0; h < nodes; h++) {
+    if (!hub[h]) continue
+    for (let k = 0, made = 0; k < 400 && made < 4; k++) {
+      const other = pick(nodes)
+      if (theme[other] === theme[h] && other !== h) (edges.push([h, other]), made++)
+    }
+  }
+
+  // long links between distant parts, in two different colours
+  const links: [number, number][] = []
+  const total = wide ? 12 : 7
+  while (links.length < total) {
+    const a = pick(nodes)
+    const b = pick(nodes)
+    if (tint[a] !== tint[b] && gap(a, b) > 0.8 * R) links.push([a, b])
+  }
+
+  const pos = new Float32Array(n * 4)
+  const color = new Float32Array(n * 4)
+  let i = 0
+  const put = (x: number, y: number, z: number, kind: number, along: number, c: number[], order: number) => {
+    if (i >= n) return
+    pos.set([x, y, z, kind + Math.min(0.999, along) * 0.99], i * 4)
+    color.set([c[0], c[1], c[2], order], i * 4)
+    i++
+  }
+
+  // nodes: a bright point each, the hubs larger
+  for (let k = 0; k < nodes; k++) {
+    const c = HUES[tint[k]]
+    for (let s = 0; s < (hub[k] ? 6 : 2); s++) {
+      const j = s ? 0.012 : 0
+      put(at[k * 3] + gauss() * j, at[k * 3 + 1] + gauss() * j, at[k * 3 + 2] + gauss() * j, hub[k] ? 1 : 0, s ? 0.5 : 0, c, 0)
+    }
+  }
+  // the long links, each a bowed curve; then a small ring round each of their ends
+  const linkPoints = Math.floor(n * 0.07)
+  const endPoints = Math.floor(n * 0.012)
+  links.forEach(([a, b], k) => {
+    const order = k / total
+    const A = [at[a * 3], at[a * 3 + 1], at[a * 3 + 2]]
+    const B = [at[b * 3], at[b * 3 + 1], at[b * 3 + 2]]
+    const mid = A.map((v, d) => (v + B[d]) / 2)
+    const out = Math.hypot(...mid) || 1
+    const M = mid.map((v) => (v / out) * R * 1.05) // bowed out, away from the middle of the graph
+    const per = Math.floor(linkPoints / total)
+    for (let s = 0; s < per; s++) {
+      const u = s / per
+      const v = 1 - u
+      put(...([0, 1, 2].map((d) => v * v * A[d] + 2 * v * u * M[d] + u * u * B[d]) as [number, number, number]), 4, u, GOLD, order)
+    }
+    for (const e of [a, b]) {
+      const each = Math.floor(endPoints / (total * 2))
+      for (let s = 0; s < each; s++) put(at[e * 3], at[e * 3 + 1], at[e * 3 + 2], 5, s / each, HUES[tint[e]], order)
+    }
+  })
+  // three faint rings close round the graph
+  const ringPoints = Math.floor(n * 0.025)
+  for (let s = 0; s < ringPoints; s++) {
+    const turn = (Math.floor((s * 3) / ringPoints) / 3) * Math.PI
+    const a = r() * Math.PI * 2
+    const rad = R * 1.14
+    put(Math.cos(a) * Math.cos(turn) * rad, Math.sin(a) * rad, Math.cos(a) * Math.sin(turn) * rad, 3, 0, INK, 0)
+  }
+  // everything left strung along the edges, as many to a length as the next
+  const lengths = edges.map(([a, b]) => gap(a, b))
+  const sum = lengths.reduce((x, y) => x + y, 0)
+  const left = n - i
+  edges.forEach(([a, b], k) => {
+    const many = Math.max(2, Math.round((lengths[k] / sum) * left))
+    const c = HUES[tint[a]]
+    const own = r()
+    for (let s = 0; s < many; s++) {
+      const u = (s + r()) / many
+      put(at[a * 3] + (at[b * 3] - at[a * 3]) * u, at[a * 3 + 1] + (at[b * 3 + 1] - at[a * 3 + 1]) * u, at[a * 3 + 2] + (at[b * 3 + 2] - at[a * 3 + 2]) * u, 2, u, c, own)
+    }
+  })
+  // rounding can leave a few: they go on random edges
+  while (i < n) {
+    const [a, b] = edges[pick(edges.length)]
+    const u = r()
+    put(at[a * 3] + (at[b * 3] - at[a * 3]) * u, at[a * 3 + 1] + (at[b * 3 + 1] - at[a * 3 + 1]) * u, at[a * 3 + 2] + (at[b * 3 + 2] - at[a * 3 + 2]) * u, 2, u, HUES[tint[a]], 0)
+  }
+  // shuffled, so the graph's parts do not travel as blocks between forms
+  for (let k = n - 1; k > 0; k--) {
+    const j = Math.floor(r() * (k + 1))
+    for (const arr of [pos, color]) {
+      for (let d = 0; d < 4; d++) {
+        const v = arr[k * 4 + d]
+        arr[k * 4 + d] = arr[j * 4 + d]
+        arr[j * 4 + d] = v
+      }
+    }
+  }
+  return { pos, color }
+}
+
 export function makeTargets(count: number, land: Uint8Array | null, places: [number, number][], wide: boolean): Targets {
   const r = mulberry(1872)
   const random = new Float32Array(count * 4)
   for (let i = 0; i < random.length; i++) random[i] = r()
   const art = painting(count, r)
+  const graph = network(count, r, wide)
   // Shuffle the temple so its parts do not travel as blocks between forms.
   const t = temple(count, r)
   for (let i = count - 1; i > 0; i--) {
@@ -304,6 +454,8 @@ export function makeTargets(count: number, land: Uint8Array | null, places: [num
     paintingColor: art.color,
     paintingGrid: art.grid,
     lattice: lattice(count, r),
+    network: graph.pos,
+    networkColor: graph.color,
   }
 }
 

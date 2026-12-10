@@ -12,7 +12,7 @@ const FIELDS = new Set(["history", "economics", "art"])
 
 const WIDE: Record<string, Stage> = {
   hero: { shape: 0, x: 0.5, y: 0.04, scale: 1.08, opacity: 1 },
-  about: { shape: 1, x: 0.12, y: 0, scale: 1.05, opacity: 0.36 },
+  about: { shape: 1, x: 0, y: 0, scale: 1.22, opacity: 1 },
   history: { shape: 2, x: 0.44, y: 0, scale: 1.08, opacity: 1 },
   economics: { shape: 3, x: -0.42, y: -0.1, scale: 0.8, opacity: 1 },
   art: { shape: 4, x: 0.42, y: 0.02, scale: 1.14, opacity: 1 },
@@ -21,7 +21,7 @@ const WIDE: Record<string, Stage> = {
 }
 const NARROW: Record<string, Stage> = {
   hero: { shape: 0, x: 0, y: 0.3, scale: 0.72, opacity: 1 },
-  about: { shape: 1, x: 0, y: 0, scale: 0.8, opacity: 0.35 },
+  about: { shape: 1, x: 0, y: 0, scale: 0.64, opacity: 0.9 },
   history: { shape: 2, x: 0, y: 0.5, scale: 0.62, opacity: 0.42 },
   economics: { shape: 3, x: 0, y: -0.5, scale: 0.66, opacity: 0.7 },
   art: { shape: 4, x: 0, y: 0.55, scale: 0.5, opacity: 0.6 },
@@ -169,8 +169,8 @@ export function Experience() {
 
     /* ---------- lit paragraph ---------- */
     const lit = Array.from(document.querySelectorAll<HTMLElement>("[data-lit]"))
-    const spectacle = document.querySelector<HTMLElement>("[data-spectacle]")
-    const afterHero = document.querySelector<HTMLElement>("#about")
+    const manifesto = document.querySelector<HTMLElement>("#about [data-lit]")
+    const graph = document.querySelector<HTMLElement>("[data-graph]")
 
     /* ---------- each frame ---------- */
     let lastSection = -1
@@ -218,18 +218,18 @@ export function Experience() {
       const A = stageOf(sections[from].dataset.stage)
       const B = stageOf(sections[to].dataset.stage)
       const spinOf = (i: number) => (center - (tops[i] + heights[i] / 2)) / vh
-      // the field of light steps back as the hero scrolls away and while the About visual is on
-      // screen, so words and graph read on dark
-      let dim = 0
-      if (afterHero) {
-        const top = afterHero.getBoundingClientRect().top
-        const edge = vh * 0.25
-        dim = smooth(clamp((vh - top) / edge) * clamp(top / edge))
+      // the field of light steps back while the About paragraph is on screen, so it reads on dark
+      let quiet = 0
+      if (manifesto) {
+        const r = manifesto.getBoundingClientRect()
+        const edge = vh * 0.35
+        quiet = smooth(clamp((vh - r.top) / edge) * clamp(r.bottom / edge))
       }
-      if (spectacle) {
-        const r = spectacle.getBoundingClientRect()
-        const edge = vh * 0.5
-        dim = Math.max(dim, smooth(clamp((vh - r.top) / edge) * clamp(r.bottom / edge)))
+      // and the About graph's long links are drawn out as the space below it scrolls by
+      let links = 0
+      if (graph) {
+        const r = graph.getBoundingClientRect()
+        links = clamp((vh * 0.85 - r.top) / (r.height * 0.7))
       }
       if (scene) {
         scene.setForm(A.shape, B.shape, from === to ? 0 : mix, spinOf(from), spinOf(to))
@@ -237,8 +237,9 @@ export function Experience() {
           x: A.x + (B.x - A.x) * mix,
           y: A.y + (B.y - A.y) * mix,
           scale: A.scale + (B.scale - A.scale) * mix,
-          opacity: (A.opacity + (B.opacity - A.opacity) * mix) * (1 - 0.82 * dim),
+          opacity: (A.opacity + (B.opacity - A.opacity) * mix) * (1 - 0.45 * quiet),
         })
+        scene.setReach(links)
         scene.setScroll(y)
         scene.render(now)
       }

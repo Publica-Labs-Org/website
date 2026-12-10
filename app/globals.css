@@ -483,63 +483,12 @@ main {
   opacity: clamp(0.12, calc((var(--p, 1) * (var(--n) + 8) - var(--i)) / 8), 1);
   transition: opacity 0.2s linear;
 }
-/* edge to edge, fading into the page above and below */
-.convergence {
-  position: relative;
-  height: clamp(520px, 94svh, 1000px);
-  margin: 6vh calc(-1 * var(--pad)) 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+/* room to watch the graph behind the page draw its long links */
+.about-graph {
+  height: 150svh;
 }
-.convergence canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.convergence ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  opacity: 0;
-  transition: opacity 1.2s ease;
-}
-.convergence.is-ready ul {
-  opacity: 1;
-}
-.convergence li {
-  position: absolute;
-  left: 0;
-  top: 0;
-  white-space: nowrap;
-  font-size: clamp(9px, 0.9vw, 12px);
-  letter-spacing: 0.16em;
-  color: var(--text);
-  text-shadow: 0 0 6px #000, 0 0 12px #000;
-  pointer-events: none;
-}
-.convergence button {
-  position: absolute;
-  right: 18px;
-  bottom: 15%;
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(7 7 8 / 60%);
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--muted);
-  font-size: 10px;
-  cursor: pointer;
-}
-.convergence button:hover {
-  color: var(--text);
-}
-/* nothing plays with motion turned down, so there is nothing to pause */
-@media (prefers-reduced-motion: reduce) {
-  .convergence button {
-    display: none;
-  }
+.no-webgl .about-graph {
+  display: none;
 }
 
 /* ---------- the three fields ---------- */
@@ -1156,12 +1105,6 @@ main {
   }
   .about {
     padding: 22vh 20px 4vh;
-  }
-  .convergence {
-    margin-inline: -20px;
-  }
-  .convergence li {
-    letter-spacing: 0.06em;
   }
   .field {
     min-height: 0;
