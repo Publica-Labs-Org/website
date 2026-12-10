@@ -3,7 +3,6 @@ import { GraphInspector } from "@/components/GraphInspector"
 import { Mark } from "@/components/Mark"
 import { LitText, Words } from "@/components/Words"
 import { about, approach, art, economics, hero, history, join, type LabProject } from "@/content/lab"
-import { Convergence } from "@/components/Convergence"
 import { appStoreURL, projects } from "@/content/projects"
 import { site } from "@/content/site"
 
@@ -85,7 +84,8 @@ export default function Home() {
             <span>01</span>About
           </p>
           <LitText className="manifesto" text={about.manifesto} />
-          <Convergence />
+          {/* room for the graph behind, with nothing over it */}
+          <div className="about-graph" data-graph aria-hidden="true" />
         </section>
 
         <div id="work">

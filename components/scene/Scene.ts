@@ -83,6 +83,8 @@ export class Scene {
     g.setAttribute("aPainting", new THREE.BufferAttribute(t.painting, 3))
     g.setAttribute("aPaintingColor", new THREE.BufferAttribute(t.paintingColor, 3))
     g.setAttribute("aLattice", new THREE.BufferAttribute(t.lattice, 3))
+    g.setAttribute("aNet", new THREE.BufferAttribute(t.network, 4))
+    g.setAttribute("aNetColor", new THREE.BufferAttribute(t.networkColor, 4))
     this.geometry = g
 
     this.material = new THREE.ShaderMaterial({
@@ -106,6 +108,7 @@ export class Scene {
         uMotion: { value: this.motion ? 1 : 0 },
         uSpinA: { value: 0 },
         uSpinB: { value: 0 },
+        uReach: { value: 0 },
         uOpacity: { value: 1 },
       },
     })
@@ -173,6 +176,11 @@ export class Scene {
   /** Where the form stands, in fractions of the half screen, and how strongly it shows. */
   setLayout(layout: Layout) {
     this.layoutTarget = layout
+  }
+
+  /** How far the About graph's long links are drawn out, 0 to 1. */
+  setReach(reach: number) {
+    if (this.material) this.material.uniforms.uReach.value = reach
   }
 
   setScroll(pixels: number) {
