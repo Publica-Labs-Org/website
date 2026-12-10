@@ -607,12 +607,7 @@ export function GraphInspector() {
   }
 
   return (
-    <figure className="inspector reveal" ref={root}>
-      <figcaption className="inspector-head caps">
-        <span>Inside today’s graph</span>
-        <span>{meta ? `${format(meta.nodes)} nodes · ${format(meta.links)} links` : "Loading the graph"}</span>
-      </figcaption>
-
+    <figure className="inspector reveal" ref={root} aria-label="Inside today’s graph">
       <div className="graph-stage">
         <canvas
           ref={canvas}
@@ -655,20 +650,10 @@ export function GraphInspector() {
             ⟲
           </button>
         </div>
-        <ul className="graph-legend caps" aria-hidden="true">
-          <li className="is-place">Places</li>
-          <li className="is-shared">People, orders, owners</li>
-          <li className="is-fact">Facts</li>
-          <li className="is-theme">Themes</li>
-        </ul>
       </div>
 
       <div className="inspector-side">
-        {/* the claims always belong to one place; away from it, say they are a sample */}
-        <p className="claim-place caps" id="claim-place">
-          {mode.kind === "focus" ? "Claims about" : "Sample claims about"} <span>{placeName}</span>
-        </p>
-        <div className="claim-picks" role="group" aria-labelledby="claim-place">
+        <div className="claim-picks" role="group" aria-label={`What the sources say about ${placeName}`}>
           {claims.map((claim, i) => (
             <button key={claim.node} type="button" className="caps" aria-pressed={i === active} onClick={() => choose(i)}>
               {claim.node}
@@ -706,12 +691,6 @@ export function GraphInspector() {
               <blockquote className="claim-evidence">
                 <span className="caps">From SiteSee’s history of this place</span>“{claim.evidence}”
               </blockquote>
-              <ul className="claim-checks caps">
-                <li>Passage matched word for word</li>
-                <li>Names match known people and places</li>
-                <li>Dates are possible</li>
-                <li>A second model agrees</li>
-              </ul>
             </div>
           ))}
         </div>

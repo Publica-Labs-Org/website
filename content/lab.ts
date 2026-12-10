@@ -1,6 +1,6 @@
 /**
- * The lab's words. The guiding line is the hero's: Publica Labs is an independent research group
- * working across the social sciences, using AI to build apps, tools and datasets for the public.
+ * The lab's words. The guiding line is the hero's: Publica Labs is an independent research initiative
+ * working across the social sciences, using AI to connect the dots in data and build apps, tools and datasets for the public.
  * Everything on the page should agree with it.
  * History Graph and SiteSee are live; the rest are research directions, and their names are
  * working titles. Say so plainly wherever a project has not been built yet.
@@ -19,27 +19,22 @@ export type LabProject = {
 export type Pair = readonly [title: string, line: string]
 
 export const hero = {
-  lede: "Publica Labs is an independent research group working across the social sciences. We use AI to build apps, tools and datasets for the public.",
+  lede: "Publica Labs is a research initiative designing AI systems that model complexity, surface hidden patterns and accelerate discovery. The aim: to deepen our understanding of how societies work.",
 }
 
 export const about = {
   manifesto:
-    "We are researchers working across the social sciences, in history, economics and art. We use AI to build apps, tools and datasets that readers, students, teachers and researchers can use.",
-  pillars: [
-    ["Research first", "Every project starts with a real question from the social sciences, and ends with something people can pick up and use."],
-    ["AI as a working tool", "AI helps us read, sort and connect more sources than one person could. People decide what to ask and check what comes back."],
-    ["Made for the public", "We build for readers, students, teachers and researchers, and we aim to share what we make so others can use it and build on it."],
-  ] as Pair[],
+    "Much of what is known about history, economics and art is scattered across old records, specialist studies and separate collections. We want to link it together, discover what the connections reveal, and show where it all comes from.",
 }
 
 export const history = {
-  lede: "History is where we have built the most. We read the written histories of places, pick out who did what, when and where, and link it together, keeping the passage each fact came from.",
+  lede: "History is where we have built the most. We read the written histories of places, pick out who did what, when and where, and link it together.",
   projects: [
     {
       name: "History Graph",
       status: "Live",
       line: "A connected record of people, places and events, built from SiteSee’s written histories. Every fact links back to the passage it came from, and a second AI model checks it.",
-      tags: ["Reading with AI", "People, places, events", "Checked against sources"],
+      tags: ["Reading with AI", "People, places, events"],
     },
     {
       name: "Universal Reader",
@@ -58,7 +53,7 @@ export const history = {
     "As the graph grows, so do the questions it can help with: who links these places, what changed after this event, where the sources run thin.",
   audiences: [
     ["For readers", "Places and their history, in plain language, with the sources in view."],
-    ["For researchers and students", "Linked claims, each with the passage behind it, to search, check and build on."],
+    ["For researchers and students", "Linked facts to search, check and build on."],
     ["For museums and archives", "A way to link a collection to the places and people in it. We would like to work on this with you."],
   ] as Pair[],
 }
@@ -122,7 +117,7 @@ export const approach = {
 }
 
 export const join = {
-  line: "We are a small group, and we like to start with a conversation. Tell us what you are working on, or what you wish existed.",
+  line: "We like to start with a conversation. Tell us what you are working on, or what you wish existed.",
   ways: [
     ["Researchers", "Bring a question from history, economics or art. We can help turn it into a tool or a dataset."],
     ["Museums, archives and libraries", "Tell us about a collection. We would like to link records to places, people and sources, with your rights and wishes first."],

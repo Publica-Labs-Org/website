@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "Publica Labs: social science research, built for the public."
+export const alt = "Publica Labs: creating new tools, datasets and knowledge in the social sciences."
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -34,9 +34,10 @@ export default function Image() {
             </svg>
             <div style={{ fontSize: 32, fontWeight: 700 }}>Publica Labs</div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 84, lineHeight: 1.02, letterSpacing: -3, fontWeight: 400 }}>
-            <div>Social science research,</div>
-            <div style={{ color: "#ffe07a" }}>built for the public.</div>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 70, lineHeight: 1.02, letterSpacing: -3, fontWeight: 400 }}>
+            <div>Creating new tools,</div>
+            <div>datasets and knowledge</div>
+            <div style={{ color: "#ffe07a" }}>in the social sciences.</div>
           </div>
           <div style={{ fontSize: 24, color: "#9a948a", letterSpacing: 4, textTransform: "uppercase" }}>History · Economics · Art — publicalabs.org</div>
         </div>

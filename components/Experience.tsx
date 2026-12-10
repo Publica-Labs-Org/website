@@ -34,7 +34,7 @@ const smooth = (v: number) => v * v * (3 - 2 * v)
 
 /**
  * Everything that moves: smooth scrolling, the field of light, the pointer,
- * words that rise into place, the lit paragraph, counters, the marquee and the readout.
+ * words that rise into place, the lit paragraph, counters and the readout.
  * Without JavaScript none of it runs and the page reads as plain text.
  */
 export function Experience() {
@@ -167,11 +167,10 @@ export function Experience() {
       }
     }
 
-    /* ---------- lit paragraph, marquee ---------- */
+    /* ---------- lit paragraph ---------- */
     const lit = Array.from(document.querySelectorAll<HTMLElement>("[data-lit]"))
-    const marquee = document.querySelector<HTMLElement>("[data-marquee] .marquee-track")
-    const band = document.querySelector<HTMLElement>("[data-marquee]")
-    let marqueeX = 0
+    const spectacle = document.querySelector<HTMLElement>("[data-spectacle]")
+    const afterHero = document.querySelector<HTMLElement>("#about")
 
     /* ---------- each frame ---------- */
     let lastSection = -1
@@ -219,12 +218,18 @@ export function Experience() {
       const A = stageOf(sections[from].dataset.stage)
       const B = stageOf(sections[to].dataset.stage)
       const spinOf = (i: number) => (center - (tops[i] + heights[i] / 2)) / vh
-      // the field of light steps back while the marquee crosses the screen, so the words read on dark
+      // the field of light steps back as the hero scrolls away and while the About visual is on
+      // screen, so words and graph read on dark
       let dim = 0
-      if (band) {
-        const r = band.getBoundingClientRect()
+      if (afterHero) {
+        const top = afterHero.getBoundingClientRect().top
         const edge = vh * 0.25
-        dim = smooth(clamp((vh - r.top) / edge) * clamp(r.bottom / edge))
+        dim = smooth(clamp((vh - top) / edge) * clamp(top / edge))
+      }
+      if (spectacle) {
+        const r = spectacle.getBoundingClientRect()
+        const edge = vh * 0.5
+        dim = Math.max(dim, smooth(clamp((vh - r.top) / edge) * clamp(r.bottom / edge)))
       }
       if (scene) {
         scene.setForm(A.shape, B.shape, from === to ? 0 : mix, spinOf(from), spinOf(to))
@@ -263,15 +268,6 @@ export function Experience() {
         const p = clamp((vh * 0.82 - r.top) / (r.height + vh * 0.3))
         el.style.setProperty("--p", p.toFixed(4))
       }
-      // marquee runs, faster and leaning with the scroll
-      if (marquee && motion) {
-        const v = lenis?.velocity ?? 0
-        marqueeX -= (40 + Math.abs(v) * 18) * dt
-        const half = marquee.scrollWidth / 2
-        if (half > 0 && -marqueeX > half) marqueeX += half
-        marquee.style.transform = `translate3d(${marqueeX}px,0,0) skewX(${clamp(-v * 0.6, -12, 12)}deg)`
-      }
-
       // cursor
       if (pointer.on && ring.current && dot.current) {
         const k = 1 - Math.pow(0.0001, dt)

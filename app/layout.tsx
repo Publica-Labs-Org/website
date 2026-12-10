@@ -10,7 +10,7 @@ const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.origin),
-  title: { default: `${site.name} — Social science research, built for the public`, template: `%s — ${site.name}` },
+  title: { default: `${site.name} — Creating new tools, datasets and knowledge in the social sciences`, template: `%s — ${site.name}` },
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
