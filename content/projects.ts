@@ -13,19 +13,13 @@ export type Project = {
   photo?: Photo
 }
 
-export const fields: { name: Field; line: string }[] = [
-  { name: "History", line: "Places, people and events, told from the sources and set on a map." },
-  { name: "Economics", line: "How people earned, traded and spent, read from records that are hard to reach." },
-  { name: "Art", line: "Works and the people who made them, described plainly and linked to where they are." },
-]
-
-/** Every project the lab shows. Adding a project means adding one entry here. */
+/** Every shipped product the lab operates. Adding a product means adding one entry here. */
 export const projects: Project[] = [
   {
     slug: "sitesee",
     name: "SiteSee",
     field: "History",
-    line: "A map of historical places. Each one has a short article, a spoken history you can listen to, and its full list of sources. On iPhone and the web.",
+    line: "A living map of historical places across 35 countries. Each place pairs a concise written history and spoken audio guide with its full bibliography. Available on iPhone and the web.",
     status: "Live",
     url: "https://getsitesee.com",
     page: "/projects/sitesee",

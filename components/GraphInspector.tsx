@@ -639,6 +639,24 @@ export function GraphInspector() {
             </button>
           ))}
         </div>
+        <div className="graph-legend caps" aria-hidden="true">
+          <span>
+            <i className="dot-place" />
+            Place
+          </span>
+          <span>
+            <i className="dot-shared" />
+            Shared entity
+          </span>
+          <span>
+            <i className="dot-fact" />
+            Claim
+          </span>
+          <span>
+            <i className="dot-theme" />
+            Theme
+          </span>
+        </div>
         <div className="graph-zoom">
           <button type="button" aria-label="Zoom in" onClick={() => zoomBy.current(1.5)}>
             +
@@ -653,10 +671,31 @@ export function GraphInspector() {
       </div>
 
       <div className="inspector-side">
-        <div className="claim-picks" role="group" aria-label={`What the sources say about ${placeName}`}>
+        <div className="inspector-head caps">
+          <span>Claims · {placeName}</span>
+          <button
+            type="button"
+            className="cycle-toggle caps"
+            onClick={() => {
+              live.current.touched = true
+              if (mode.kind !== "focus") setMode({ kind: "focus" })
+              setHeld((h) => !h)
+            }}
+          >
+            {held ? "Auto-step" : "Pause"}
+          </button>
+        </div>
+        <div className="claim-picks" role="group" aria-label={`Claims for ${placeName}`}>
           {claims.map((claim, i) => (
-            <button key={claim.node} type="button" className="caps" aria-pressed={i === active} onClick={() => choose(i)}>
+            <button
+              key={claim.node}
+              type="button"
+              className={claim.certainty === "disputed" ? "caps is-disputed" : "caps"}
+              aria-pressed={i === active}
+              onClick={() => choose(i)}
+            >
               {claim.node}
+              {claim.certainty === "disputed" ? <span className="visually-hidden"> (disputed)</span> : null}
             </button>
           ))}
         </div>
@@ -685,11 +724,13 @@ export function GraphInspector() {
                 )}
                 <div>
                   <dt>Status</dt>
-                  <dd className={claim.certainty === "disputed" ? "disputed" : undefined}>{claim.certainty}</dd>
+                  <dd className={claim.certainty === "disputed" ? "disputed" : "verified"}>
+                    {claim.certainty === "disputed" ? "Disputed in sources" : "Source-backed"}
+                  </dd>
                 </div>
               </dl>
               <blockquote className="claim-evidence">
-                <span className="caps">From SiteSee’s history of this place</span>“{claim.evidence}”
+                <span className="caps">Source passage · SiteSee corpus</span>“{claim.evidence}”
               </blockquote>
             </div>
           ))}

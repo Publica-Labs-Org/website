@@ -1,9 +1,8 @@
 /**
- * The lab's words. The guiding line is the hero's: Publica Labs is an independent research initiative
- * working across the social sciences, using AI to connect the dots in data and build apps, tools and datasets for the public.
- * Everything on the page should agree with it.
- * History Graph and SiteSee are live; the rest are research directions, and their names are
- * working titles. Say so plainly wherever a project has not been built yet.
+ * The lab's words.
+ *
+ * Guiding thesis: Making the qualitative world measurable and computable — turning raw material
+ * across history, economics and art into datasets, models and products.
  */
 
 export type Status = "Live" | "In development" | "Research"
@@ -19,108 +18,102 @@ export type LabProject = {
 export type Pair = readonly [title: string, line: string]
 
 export const hero = {
-  lede: "Publica Labs is a research initiative designing AI systems that model complexity, surface hidden patterns and accelerate discovery. The aim: to deepen our understanding of how societies work.",
+  lines: ["Making the qualitative", "world *measurable*", "*and computable.*"],
+  lede: "Publica Labs builds AI models, datasets and applications across history, economics and art — turning raw material into new knowledge, tools and products for the public.",
 }
 
 export const about = {
   manifesto:
-    "Much of what is known about history, economics and art is scattered across old records, specialist studies and separate collections. We want to link it together, discover what the connections reveal, and show where it all comes from.",
+    "Human societies leave vast, unruly traces — centuries of texts, shifting markets, millions of visual works. Until recently, most of that material had to be studied one piece at a time. We build AI systems capable of working across it at scale — turning scattered archives into living maps, measuring economic life at finer resolution, and opening up new ways to inhabit and experience art.",
 }
 
 export const history = {
-  lede: "History is where we have built the most. We read the written histories of places, pick out who did what, when and where, and link it together.",
+  lede: "Written history is qualitative by nature — millions of pages of narrative, testimony and argument. History is where our first systems are live: turning historical texts and primary sources into computable graphs, living maps and quantitative tests.",
   projects: [
     {
       name: "History Graph",
       status: "Live",
-      line: "A connected record of people, places and events, built from SiteSee’s written histories. Every fact links back to the passage it came from, and a second AI model checks it.",
-      tags: ["Reading with AI", "People, places, events"],
+      line: "A temporal knowledge graph built alongside SiteSee, linking places, historical actors, institutions and events. Every claim traces back to its supporting passage, and conflicting accounts are preserved rather than smoothed away.",
+      tags: ["Temporal knowledge graphs", "Entity resolution", "Source grounding"],
     },
     {
-      name: "Universal Reader",
+      name: "Archival Vision",
       status: "Research",
-      line: "An idea we want to explore: AI that helps read old documents in many scripts, including handwriting and damaged pages, and says how sure it is of each reading.",
-      tags: ["Old scripts", "Handwriting", "Many languages"],
+      line: "Most historical records have never been transcribed. We are developing multimodal document models to read cursive manuscripts, marginalia, ledgers and degraded scans across scripts and languages, with calibrated confidence on uncertain spans.",
+      tags: ["Document vision", "Paleography", "Calibrated uncertainty"],
     },
     {
-      name: "Counterfactual History",
+      name: "Testing Historical Explanations",
       status: "Research",
-      line: "Another idea: using models to test explanations for why empires fell, prices broke or ideas spread, and to show where the evidence is thin.",
-      tags: ["Cause and effect", "Simulation", "Testing explanations"],
+      line: "Historians debate why states fiscalise, prices break or movements spread, often without formal tests. We pair historical series with quantitative and simulation models to stress-test competing explanations and show where evidence runs thin.",
+      tags: ["Quantitative history", "Simulation", "Sensitivity analysis"],
     },
   ] as LabProject[],
-  discovery:
-    "As the graph grows, so do the questions it can help with: who links these places, what changed after this event, where the sources run thin.",
-  audiences: [
-    ["For readers", "Places and their history, in plain language, with the sources in view."],
-    ["For researchers and students", "Linked facts to search, check and build on."],
-    ["For museums and archives", "A way to link a collection to the places and people in it. We would like to work on this with you."],
-  ] as Pair[],
 }
 
 export const economics = {
-  lede: "Economic history is spread across records that are hard to reach and hard to compare. We want to gather what economists have found and what the records show, and make it easier to search and check.",
+  lede: "Much of economic reality begins as qualitative evidence — filings, contracts, trade records, field studies — long before it ever becomes a clean series. We build AI systems to measure economic life directly from raw sources and map what empirical research establishes.",
   projects: [
     {
-      name: "Causal Evidence Graph",
+      name: "Granular Economic Measurement",
       status: "Research",
-      line: "A searchable collection of what economic studies found: what changed, what it affected, how the researchers know, and where studies disagree.",
-      tags: ["Reading studies", "Cause and effect", "Datasets"],
+      line: "Turning contemporary and historical micro-sources — filings, trade manifests, price catalogues, procurement and labour records — into high-resolution panel datasets for phenomena aggregate statistics miss.",
+      tags: ["Economic measurement", "Panel construction", "Raw microdata"],
     },
     {
-      name: "Roads and Routes",
+      name: "Causal Evidence Atlas",
       status: "Research",
-      line: "How trade routes formed and shifted, and what happened to the places they bypassed.",
-      tags: ["Trade networks", "Maps", "Historical geography"],
+      line: "Extracting research designs, identification strategies, sample populations and treatment effects across empirical economics papers into a computable map — surfacing consensus, heterogeneity and replication conflicts.",
+      tags: ["Causal inference", "Econometric synthesis", "Meta-analysis"],
     },
     {
-      name: "Institutions in Practice",
+      name: "Networks & Institutional Friction",
       status: "Research",
-      line: "How rules on property, credit and work operated day to day, not only on paper, pieced together from many different kinds of records.",
-      tags: ["Property and credit", "Labour", "Many kinds of records"],
+      line: "Modelling how credit, trade and production propagate shocks through real networks — and measuring the gap between formal economic rules on paper and how markets and institutions operate on the ground.",
+      tags: ["Network economics", "Shock propagation", "Institutional data"],
     },
   ] as LabProject[],
 }
 
 export const art = {
-  lede: "Artworks, artists, places and ideas are linked in ways no single collection shows. We want to map those links: who influenced whom, where a motif travelled, and where a work has been.",
+  lede: "Art resists simple labels, yet holds deep formal and historical patterns across millions of works. We use vision models, interpretability and spatial computing to measure how visual ideas evolve — and to open up new ways to inhabit and explore them.",
   projects: [
     {
-      name: "Transmission Graph",
+      name: "Visual Lineage",
       status: "Research",
-      line: "Tracing shared motifs and lines of influence across movements, countries and centuries. Pictures that look alike suggest a link; documents have to confirm it.",
-      tags: ["Image similarity", "Influence", "Iconography"],
+      line: "Mapping how compositions, motifs and techniques travel and mutate across workshops, movements and centuries. Multimodal embeddings surface visual affinities at scale; provenance and historical records test whether a link reflects real transmission.",
+      tags: ["Multimodal embeddings", "Provenance", "Computational art history"],
     },
     {
       name: "Latent Aesthetics",
       status: "Research",
-      line: "Looking inside AI models trained on art to see which visual ideas they pick up, and whether they point to connections art historians have not described.",
-      tags: ["Looking inside AI models", "Visual ideas", "Art history"],
+      line: "Using mechanistic interpretability to probe vision models trained across visual culture — isolating internal features for light, space, brushwork and composition that standard catalogue labels fail to capture.",
+      tags: ["Mechanistic interpretability", "Representation learning", "Visual features"],
     },
     {
-      name: "The Laws of Style",
+      name: "Spatial Canvas",
       status: "Research",
-      line: "Is there a pattern to how styles begin, spread and fade? We want to look for regularities and test them against the visual record.",
-      tags: ["Cultural change", "Patterns", "Art history"],
+      line: "Moving beyond flat thumbnail grids: using 3D reconstruction and generative world models to build spatial, interactive environments for inhabiting artworks, architectural spaces and collections.",
+      tags: ["3D & world models", "Spatial interfaces", "Interactive environments"],
     },
   ] as LabProject[],
 }
 
 export const approach = {
-  lede: "The same principles guide our work in every field.",
+  lede: "Turning unruly human material into datasets, models and products takes care at every layer — from how raw evidence is read to how people experience what comes out.",
   principles: [
-    ["Question first", "The problem chooses the method, never the reverse, and the result should be something people can use."],
-    ["Evidence you can follow", "A conclusion should lead back to what supports it."],
-    ["Honest about uncertainty", "Disagreement and doubt are shown, not smoothed away."],
-    ["Responsible", "We aim to share what we make with the public, while respecting rights, privacy and source communities."],
+    ["Question before method", "We start from an open question or missing capability in a field, then design the dataset, model or medium the problem actually demands."],
+    ["Measure without flattening", "Making qualitative material computable should not mean stripping away context. Our representations keep provenance, nuance and competing accounts intact."],
+    ["Build from raw material", "Clean benchmarks rarely exist for the domains we care about. We go back to primary texts, micro-records and visual collections to construct new data substrates."],
+    ["Ship things people use", "Research does not stop at a paper. Every programme aims to leave behind working software, models or datasets that others can explore, test and build on."],
   ] as Pair[],
 }
 
 export const join = {
-  line: "We like to start with a conversation. Tell us what you are working on, or what you wish existed.",
+  line: "We are an independent lab looking for engineers, researchers and partners excited by making complex human domains computable — and turning that work into real products.",
   ways: [
-    ["Researchers", "Bring a question from history, economics or art. We can help turn it into a tool or a dataset."],
-    ["Museums, archives and libraries", "Tell us about a collection. We would like to link records to places, people and sources, with your rights and wishes first."],
-    ["Funders", "Support the work, from SiteSee, which is live, to the projects still in research. Each one is meant to leave something the public can use."],
+    ["Engineers & AI researchers", "Build across multimodal and language models, data construction, quantitative modelling, interpretability and interactive spatial software."],
+    ["Domain researchers", "Economists, historians and art historians with ambitious questions or raw material that call for new models and datasets."],
+    ["Collections & partners", "Archives, museums, data providers and institutions interested in opening up collections or collaborating on new datasets and products."],
   ] as Pair[],
 }

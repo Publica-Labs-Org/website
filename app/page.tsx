@@ -2,6 +2,7 @@ import { Experience } from "@/components/Experience"
 import { GraphInspector } from "@/components/GraphInspector"
 import { Mark } from "@/components/Mark"
 import { LitText, Words } from "@/components/Words"
+import { graphAsOf, graphStats } from "@/content/graph"
 import { about, approach, art, economics, hero, history, join, type LabProject } from "@/content/lab"
 import { appStoreURL, projects } from "@/content/projects"
 import { site } from "@/content/site"
@@ -10,13 +11,15 @@ const sections = [
   { id: "about", label: "About" },
   { id: "work", label: "Work" },
   { id: "approach", label: "Approach" },
-  { id: "contact", label: "Contact" },
+  { id: "contact", label: "Join" },
 ]
+
+const fmt = (n: number) => n.toLocaleString("en-GB")
 
 /** A field's projects, numbered H.01, E.01, A.01; `start` carries the numbering on from an earlier list. */
 function Projects({ items, field, start = 1 }: { items: LabProject[]; field: string; start?: number }) {
   return (
-    <ol className="projects" start={start}>
+    <ol className="projects" role="list" start={start}>
       {items.map((project, i) => (
         <li key={project.name} className="reveal">
           <div className="project-head">
@@ -30,7 +33,7 @@ function Projects({ items, field, start = 1 }: { items: LabProject[]; field: str
           <h4>{project.name}</h4>
           <p>{project.line}</p>
           {project.tags.length > 0 && (
-            <ul className="tags caps" aria-label="Methods">
+            <ul className="tags caps" role="list" aria-label="Methods">
               {project.tags.map((tag) => (
                 <li key={tag}>{tag}</li>
               ))}
@@ -63,7 +66,7 @@ export default function Home() {
         </nav>
         <a className="live" href="#history">
           <i aria-hidden="true" />
-          History graph · live
+          <span>History · live</span>
         </a>
       </header>
 
@@ -71,10 +74,18 @@ export default function Home() {
         {/* ---------- Hero ---------- */}
         <section className="hero" id="top" data-stage="hero" data-name="Publica Labs">
           <h1 className="hero-title split">
-            <Words lines={["Creating new tools,", "datasets and knowledge", "*in the social sciences.*"]} />
+            <Words lines={hero.lines} />
           </h1>
           <div className="hero-foot">
             <p className="hero-lede reveal">{hero.lede}</p>
+            <div className="actions hero-actions reveal">
+              <a className="button" href="#work" data-magnetic>
+                Explore our work <span aria-hidden="true">↓</span>
+              </a>
+              <a className="button ghost" href="#approach" data-magnetic>
+                Our approach
+              </a>
+            </div>
           </div>
         </section>
 
@@ -84,7 +95,7 @@ export default function Home() {
             <span>01</span>About
           </p>
           <LitText className="manifesto" text={about.manifesto} />
-          {/* room for the graph behind, with nothing over it */}
+          {/* unobstructed room for the 3D network behind to draw its links */}
           <div className="about-graph" data-graph aria-hidden="true" />
         </section>
 
@@ -100,29 +111,41 @@ export default function Home() {
               </h2>
               <p className="field-line reveal">{history.lede}</p>
 
-              <h3 className="small-head caps reveal">Projects</h3>
-              {/* the live graph sits right under its own card, ahead of the ideas still to be built */}
+              <h3 className="small-head caps reveal">Live in production</h3>
               <Projects items={history.projects.slice(0, 1)} field="H" />
-              <GraphInspector />
-              <Projects items={history.projects.slice(1)} field="H" start={2} />
 
-              <h3 className="small-head caps reveal">What the graph could reveal</h3>
-              <p className="field-line field-line-small reveal">{history.discovery}</p>
-              <ul className="audiences">
-                {history.audiences.map(([title, line]) => (
-                  <li key={title} className="reveal">
-                    <strong className="caps">{title}</strong>
-                    <p>{line}</p>
-                  </li>
-                ))}
-              </ul>
+              <div className="telemetry-wrap reveal">
+                <dl className="telemetry" aria-label={`History Graph snapshot as of ${graphAsOf}`}>
+                  <div>
+                    <dt className="caps">Mapped claims</dt>
+                    <dd data-count={graphStats.claims}>{fmt(graphStats.claims)}</dd>
+                  </div>
+                  <div>
+                    <dt className="caps">Linked entities</dt>
+                    <dd data-count={graphStats.entities}>{fmt(graphStats.entities)}</dd>
+                  </div>
+                  <div>
+                    <dt className="caps">Cited sources</dt>
+                    <dd data-count={graphStats.sources}>{fmt(graphStats.sources)}</dd>
+                  </div>
+                  <div>
+                    <dt className="caps">Published places · {graphStats.countries} countries</dt>
+                    <dd data-count={graphStats.places}>{fmt(graphStats.places)}</dd>
+                  </div>
+                </dl>
+                <p className="telemetry-meta caps">
+                  History Graph snapshot · {graphAsOf}
+                </p>
+              </div>
+
+              <GraphInspector />
 
               <div className="product reveal">
                 <span id="sitesee" className="anchor" />
                 <p className="product-kicker caps">
-                  <i aria-hidden="true" /> Live · Our first app
+                  <i aria-hidden="true" /> Live · First product
                 </p>
-                <h3 className="product-name">SiteSee</h3>
+                <h4 className="product-name">SiteSee</h4>
                 <p className="product-line">{sitesee.line}</p>
                 <div className="actions">
                   <a className="button" href={sitesee.url} data-magnetic>
@@ -133,6 +156,9 @@ export default function Home() {
                   </a>
                 </div>
               </div>
+
+              <h3 className="small-head caps reveal">In research</h3>
+              <Projects items={history.projects.slice(1)} field="H" start={2} />
             </div>
           </section>
 
@@ -143,13 +169,12 @@ export default function Home() {
                 <span>03</span>Economics · Research
               </p>
               <h2 className="field-title split">
-                <Words lines={["How people earned,", "*traded and spent.*"]} />
+                <Words lines={["Measuring markets,", "*institutions and change.*"]} />
               </h2>
               <p className="field-line reveal">{economics.lede}</p>
 
-              <h3 className="small-head caps reveal">Projects</h3>
+              <h3 className="small-head caps reveal">In research</h3>
               <Projects items={economics.projects} field="E" />
-
             </div>
           </section>
 
@@ -160,13 +185,12 @@ export default function Home() {
                 <span>04</span>Art · Research
               </p>
               <h2 className="field-title split">
-                <Words lines={["How art travelled,", "*and who shaped it.*"]} />
+                <Words lines={["New ways to see,", "*search and inhabit art.*"]} />
               </h2>
               <p className="field-line reveal">{art.lede}</p>
 
-              <h3 className="small-head caps reveal">Projects</h3>
+              <h3 className="small-head caps reveal">In research</h3>
               <Projects items={art.projects} field="A" />
-
             </div>
           </section>
         </div>
@@ -178,10 +202,10 @@ export default function Home() {
               <span>05</span>Approach
             </p>
             <h2 className="field-title split">
-              <Words lines={["Hard questions,", "*open to challenge.*"]} />
+              <Words lines={["Qualitative depth,", "*computational scale.*"]} />
             </h2>
             <p className="field-line reveal">{approach.lede}</p>
-            <ol className="principles">
+            <ol className="principles" role="list">
               {approach.principles.map(([title, line], i) => (
                 <li key={title} className="reveal">
                   <span className="caps">{String(i + 1).padStart(2, "0")}</span>
@@ -195,16 +219,16 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------- Contact ---------- */}
-        <section className="contact" id="contact" data-stage="contact" data-name="Contact">
+        {/* ---------- Join ---------- */}
+        <section className="contact" id="contact" data-stage="contact" data-name="Join">
           <p className="label caps reveal">
-            <span>06</span>Contact
+            <span>06</span>Join
           </p>
           <h2 className="contact-title split">
             <Words lines={["Work with us."]} />
           </h2>
           <p className="contact-line reveal">{join.line}</p>
-          <ul className="audiences ways">
+          <ul className="audiences ways" role="list">
             {join.ways.map(([title, line]) => (
               <li key={title} className="reveal">
                 <strong className="caps">{title}</strong>
@@ -215,7 +239,7 @@ export default function Home() {
           <a className="email" href={`mailto:${site.email}`} data-magnetic>
             {site.email}
           </a>
-          <ul className="contact-links caps reveal">
+          <ul className="contact-links caps reveal" role="list">
             <li>
               <a className="github" href={site.github} aria-label="Publica Labs on GitHub">
                 <svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor" aria-hidden="true">
@@ -226,6 +250,7 @@ export default function Home() {
           </ul>
 
           <footer className="colophon caps">
+            <span>Publica Labs · History · Economics · Art</span>
             <a href="#top">Back to top ↑</a>
           </footer>
         </section>

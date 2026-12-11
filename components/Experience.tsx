@@ -17,7 +17,7 @@ const WIDE: Record<string, Stage> = {
   economics: { shape: 3, x: -0.42, y: -0.1, scale: 0.8, opacity: 1 },
   art: { shape: 4, x: 0.42, y: 0.02, scale: 1.14, opacity: 1 },
   approach: { shape: 5, x: 0.5, y: 0, scale: 1, opacity: 0.7 },
-  contact: { shape: 0, x: 0.5, y: 0.22, scale: 0.78, opacity: 0.95 },
+  contact: { shape: 0, x: 0.62, y: 0.24, scale: 0.68, opacity: 0.9 },
 }
 const NARROW: Record<string, Stage> = {
   hero: { shape: 0, x: 0, y: 0.3, scale: 0.72, opacity: 1 },

@@ -7,12 +7,16 @@
  * Count again and update this file when the figures move on.
  */
 
+import placesData from "./places.json"
+
 export const graphAsOf = "December 2026"
 
 export const graphStats = {
   claims: 24494,
   entities: 20009,
   sources: 53526,
+  places: 1242,
+  countries: placesData.countries,
   themes: 156,
 }
 

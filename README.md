@@ -1,8 +1,8 @@
 # publicalabs.org
 
-The website of [Publica Labs](https://publicalabs.org), an independent research initiative working across the social sciences. We use AI to connect the dots in data and build apps, tools and datasets for the public.
+The website of [Publica Labs](https://publicalabs.org) — making the qualitative world measurable and computable across history, economics and art, turning raw material into new knowledge, tools and products for the public.
 
-Its first project is [SiteSee](https://getsitesee.com), a map of historical places.
+Its first live product is [SiteSee](https://getsitesee.com), a living map of historical places.
 
 ## Run
 

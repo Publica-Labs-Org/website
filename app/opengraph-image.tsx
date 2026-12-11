@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "Publica Labs: creating new tools, datasets and knowledge in the social sciences."
+export const alt = "Publica Labs: making the qualitative world measurable and computable."
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -34,10 +34,13 @@ export default function Image() {
             </svg>
             <div style={{ fontSize: 32, fontWeight: 700 }}>Publica Labs</div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 70, lineHeight: 1.02, letterSpacing: -3, fontWeight: 400 }}>
-            <div>Creating new tools,</div>
-            <div>datasets and knowledge</div>
-            <div style={{ color: "#ffe07a" }}>in the social sciences.</div>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 68, lineHeight: 1.04, letterSpacing: -2, fontWeight: 400 }}>
+            <div>Making the qualitative</div>
+            <div style={{ display: "flex", gap: 18 }}>
+              <span>world</span>
+              <span style={{ color: "#ffe07a" }}>measurable</span>
+            </div>
+            <div style={{ color: "#ffe07a" }}>and computable.</div>
           </div>
           <div style={{ fontSize: 24, color: "#9a948a", letterSpacing: 4, textTransform: "uppercase" }}>History · Economics · Art — publicalabs.org</div>
         </div>
