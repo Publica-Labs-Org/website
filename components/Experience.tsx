@@ -34,14 +34,11 @@ const smooth = (v: number) => v * v * (3 - 2 * v)
 
 /**
  * Everything that moves: smooth scrolling, the field of light, the pointer,
- * words that rise into place, the lit paragraph, counters and the readout.
+ * words that rise into place, the lit paragraph and counters.
  * Without JavaScript none of it runs and the page reads as plain text.
  */
 export function Experience() {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const hudIndex = useRef<HTMLSpanElement>(null)
-  const hudName = useRef<HTMLSpanElement>(null)
-  const hudPct = useRef<HTMLSpanElement>(null)
   const ring = useRef<HTMLDivElement>(null)
   const dot = useRef<HTMLDivElement>(null)
 
@@ -244,12 +241,10 @@ export function Experience() {
         scene.render(now)
       }
 
-      // readout
+      // the section in view
       const named = mix > 0.5 ? to : from
       if (named !== lastSection) {
         lastSection = named
-        if (hudIndex.current) hudIndex.current.textContent = `${String(named).padStart(2, "0")} / ${String(sections.length - 1).padStart(2, "0")}`
-        if (hudName.current) hudName.current.textContent = sections[named].dataset.name ?? ""
         // history, economics and art each colour the chrome
         const stage = sections[named].dataset.stage ?? ""
         if (FIELDS.has(stage)) document.documentElement.dataset.field = stage
@@ -260,8 +255,6 @@ export function Experience() {
           link.classList.toggle("is-here", !!owner)
         }
       }
-      const max = document.documentElement.scrollHeight - vh
-      if (hudPct.current) hudPct.current.textContent = String(Math.round(clamp(y / Math.max(1, max)) * 100)).padStart(3, "0")
 
       // the paragraph lights word by word while it crosses the screen
       for (const el of lit) {
@@ -312,16 +305,6 @@ export function Experience() {
     <>
       <canvas ref={canvas} className="stage" aria-hidden="true" />
       <div className="veil" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
-
-      <div className="hud caps" aria-hidden="true">
-        <span ref={hudIndex}>00 / 06</span>
-        <span ref={hudName}>Publica Labs</span>
-      </div>
-      <div className="hud hud-right caps" aria-hidden="true">
-        <span ref={hudPct}>000</span>
-        <span>%</span>
-      </div>
 
       <div className="cursor-ring" ref={ring} aria-hidden="true" />
       <div className="cursor-dot" ref={dot} aria-hidden="true" />

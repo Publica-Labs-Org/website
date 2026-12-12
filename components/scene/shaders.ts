@@ -72,15 +72,15 @@ attribute vec4 aNetColor;
 varying vec3 vColor;
 varying float vAlpha;
 
-const vec3 BONE = vec3(0.93, 0.89, 0.82);
-// signal yellow for the lab; each field its own light
-const vec3 LAB = vec3(1.0, 0.82, 0.25);
-const vec3 HISTORY = vec3(0.36, 0.78, 1.0);
-const vec3 ECONOMICS = vec3(0.78, 0.95, 0.21);
-const vec3 ART = vec3(1.0, 0.44, 0.57);
-const vec3 LIGHT = vec3(0.94, 0.89, 0.8);
-const vec3 COOL = vec3(0.46, 0.43, 0.39);
-const vec3 INK = vec3(0.93, 0.9, 0.85);
+const vec3 BONE = vec3(0.9, 0.89, 0.86);
+// golden ochre for the lab; each field its own colour, as on the page
+const vec3 LAB = vec3(0.91, 0.72, 0.29);
+const vec3 HISTORY = vec3(0.45, 0.68, 0.9);
+const vec3 ECONOMICS = vec3(0.61, 0.8, 0.42);
+const vec3 ART = vec3(0.93, 0.55, 0.52);
+const vec3 LIGHT = vec3(0.92, 0.91, 0.88);
+const vec3 COOL = vec3(0.45, 0.45, 0.43);
+const vec3 INK = vec3(0.92, 0.91, 0.88);
 
 ${noise}
 
@@ -106,7 +106,7 @@ void form(float id, float spin, out vec3 p, out vec3 c, out float size, out floa
     float shade = aTemple.w;
     float rim = smoothstep(0.75, 1.15, shade);
     c = mix(BONE * (0.3 + 0.7 * shade), LIGHT, rim * 0.35);
-    c = mix(c, ACCENT, step(0.93, aRandom.x) * 0.85);
+    c = mix(c, ACCENT, step(0.86, aRandom.x) * 0.9);
     size = 0.9 + aRandom.y * 0.6;
     alpha = 0.55 + 0.45 * shade;
   } else if (id < 1.5) {
@@ -164,7 +164,8 @@ void form(float id, float spin, out vec3 p, out vec3 c, out float size, out floa
     else if (kind < 1.5) { c = BONE * 0.55; size = 0.95; alpha = 0.6; }
     else if (kind < 2.5) {
       float pulse = 0.75 + 0.25 * sin(t * 2.2 + aRandom.x * 6.2831);
-      c = ACCENT * (0.95 + aRandom.y * 0.3); size = 1.5 + aRandom.z * 1.2; alpha = pulse;
+      // places crowd together and add up; a deeper, more saturated tint keeps the crowds the field's colour, not white
+      c = ACCENT * ACCENT * (0.85 + aRandom.y * 0.25); size = 1.5 + aRandom.z * 1.2; alpha = pulse * 0.55;
     } else { c = mix(COOL, ACCENT, aRandom.x * 0.4) * 0.6; size = 0.6; alpha = 0.18; }
     alpha *= 0.25 + 0.75 * facing;
   } else if (id < 3.5) {
@@ -179,7 +180,7 @@ void form(float id, float spin, out vec3 p, out vec3 c, out float size, out floa
     p = rotY(spin * 0.25) * rotX(0.42) * p;
     float lift = clamp(hgt / 0.9, 0.0, 1.0);
     c = mix(COOL * 0.5, BONE, smoothstep(0.05, 0.4, lift));
-    c = mix(c, ACCENT * 1.2, smoothstep(0.55, 0.95, lift));
+    c = mix(c, ACCENT * 1.15, smoothstep(0.35, 0.85, lift));
     size = 0.75 + lift * 0.6;
     alpha = 0.35 + 0.65 * smoothstep(-0.05, 0.5, lift) * (0.45 + 0.55 * line);
   } else if (id < 4.5) {
@@ -300,6 +301,6 @@ varying float vAlpha;
 void main() {
   float d = length(gl_PointCoord - 0.5);
   float a = smoothstep(0.5, 0.0, d);
-  gl_FragColor = vec4(vec3(0.95, 0.88, 0.8), a * a * vAlpha);
+  gl_FragColor = vec4(vec3(0.92, 0.91, 0.88), a * a * vAlpha);
 }
 `

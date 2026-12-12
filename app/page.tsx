@@ -22,14 +22,9 @@ function Projects({ items, field, start = 1 }: { items: LabProject[]; field: str
     <ol className="projects" role="list" start={start}>
       {items.map((project, i) => (
         <li key={project.name} className="reveal">
-          <div className="project-head">
-            <span className="caps">
-              {field}.{String(start + i).padStart(2, "0")}
-            </span>
-            <span className={`status caps status-${project.status === "Live" ? "live" : project.status === "Research" ? "research" : "building"}`}>
-              {project.status}
-            </span>
-          </div>
+          <span className="project-number caps">
+            {field}.{String(start + i).padStart(2, "0")}
+          </span>
           <h4>{project.name}</h4>
           <p>{project.line}</p>
           {project.tags.length > 0 && (
@@ -64,10 +59,6 @@ export default function Home() {
             </a>
           ))}
         </nav>
-        <a className="live" href="#history">
-          <i aria-hidden="true" />
-          <span>History · live</span>
-        </a>
       </header>
 
       <main id="content">
@@ -104,14 +95,13 @@ export default function Home() {
           <section className="field field-left" id="history" data-stage="history" data-name="History">
             <div className="column">
               <p className="label caps reveal">
-                <span>02</span>History · <em className="on">Live</em>
+                <span>02</span>History
               </p>
               <h2 className="field-title split">
                 <Words lines={["What happened,", "*and how we know.*"]} />
               </h2>
               <p className="field-line reveal">{history.lede}</p>
 
-              <h3 className="small-head caps reveal">Live in production</h3>
               <Projects items={history.projects.slice(0, 1)} field="H" />
 
               <div className="telemetry-wrap reveal">
@@ -143,7 +133,7 @@ export default function Home() {
               <div className="product reveal">
                 <span id="sitesee" className="anchor" />
                 <p className="product-kicker caps">
-                  <i aria-hidden="true" /> Live · First product
+                  First product
                 </p>
                 <h4 className="product-name">SiteSee</h4>
                 <p className="product-line">{sitesee.line}</p>
@@ -166,7 +156,7 @@ export default function Home() {
           <section className="field field-right" id="economics" data-stage="economics" data-name="Economics">
             <div className="column">
               <p className="label caps reveal">
-                <span>03</span>Economics · Research
+                <span>03</span>Economics
               </p>
               <h2 className="field-title split">
                 <Words lines={["Measuring markets,", "*institutions and change.*"]} />
@@ -182,7 +172,7 @@ export default function Home() {
           <section className="field field-left" id="art" data-stage="art" data-name="Art">
             <div className="column">
               <p className="label caps reveal">
-                <span>04</span>Art · Research
+                <span>04</span>Art
               </p>
               <h2 className="field-title split">
                 <Words lines={["New ways to see,", "*search and inhabit art.*"]} />

@@ -159,8 +159,8 @@ export function GraphInspector() {
     let dpr = 1
 
     const ctx = element.getContext("2d")!
-    const accent = rgbOf(getComputedStyle(figure).getPropertyValue("--accent").trim(), [92, 200, 255])
-    const ink: [number, number, number] = [236, 230, 218]
+    const accent = rgbOf(getComputedStyle(figure).getPropertyValue("--accent").trim(), [116, 174, 230])
+    const ink: [number, number, number] = [236, 235, 230]
     const font = getComputedStyle(figure).fontFamily
     const rgba = (c: [number, number, number], a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`
 
@@ -205,7 +205,7 @@ export function GraphInspector() {
       ctx.textAlign = align
       ctx.lineJoin = "round"
       ctx.lineWidth = 4
-      ctx.strokeStyle = "rgba(10,10,11,0.92)"
+      ctx.strokeStyle = "rgba(42,42,39,0.92)"
       ctx.strokeText(text, x, y)
       ctx.fillStyle = color
       ctx.fillText(text, x, y)
@@ -387,7 +387,7 @@ export function GraphInspector() {
           const s = spread(c)
           ctx.beginPath()
           ctx.arc(sx[i], sy[i], 4.5, 0, Math.PI * 2)
-          ctx.fillStyle = c === on ? rgba(accent, b) : rgba([10, 10, 11], b)
+          ctx.fillStyle = c === on ? rgba(accent, b) : rgba([42, 42, 39], b)
           ctx.fill()
           ctx.strokeStyle = c === on ? rgba(accent, b) : rgba(ink, 0.6 * b)
           ctx.lineWidth = 1.2
@@ -399,7 +399,7 @@ export function GraphInspector() {
           label(claims[c].node, lx, ly, side, c === on ? rgba(ink, b) : rgba(ink, 0.65 * b), 13)
         })
         const i = g.claims[on]
-        label(relation(claims[on].relation).toUpperCase(), fx + (sx[i] - fx) * 0.56, fy + (sy[i] - fy) * 0.56 + 4, "center", rgba(accent, b), 10.5)
+        label(relation(claims[on].relation), fx + (sx[i] - fx) * 0.56, fy + (sy[i] - fy) * 0.56 + 4, "center", rgba(accent, b), 10.5)
       }
 
       // names: the dot under the pointer and its neighbours, or the dot flown to
