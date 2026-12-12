@@ -1,8 +1,14 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
 import { ImageResponse } from "next/og"
 
 export const alt = "Publica Labs: making the qualitative world measurable and computable."
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
+
+// Geist at both weights the card uses: giving any font replaces the built-in regular one.
+const geistRegular = readFile(join(process.cwd(), "assets/fonts/Geist-Regular.ttf"))
+const geistMedium = readFile(join(process.cwd(), "assets/fonts/Geist-Medium.ttf"))
 
 /** A field of points, drawn once, for the share card's background. */
 function dots() {
@@ -17,7 +23,7 @@ function dots() {
   return out
 }
 
-export default function Image() {
+export default async function Image() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#1e1e1c", color: "#ecebe6", padding: 72 }}>
@@ -46,6 +52,12 @@ export default function Image() {
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [
+        { name: "Geist", data: await geistRegular, weight: 400, style: "normal" },
+        { name: "Geist", data: await geistMedium, weight: 500, style: "normal" },
+      ],
+    },
   )
 }

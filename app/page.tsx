@@ -1,9 +1,10 @@
+import { Fragment } from "react"
 import { Experience } from "@/components/Experience"
 import { GraphInspector } from "@/components/GraphInspector"
 import { Mark } from "@/components/Mark"
 import { LitText, Words } from "@/components/Words"
 import { graphAsOf, graphStats } from "@/content/graph"
-import { about, approach, art, economics, hero, history, join, type LabProject } from "@/content/lab"
+import { about, approach, art, economics, hero, history, join, type LabProject, type Status } from "@/content/lab"
 import { appStoreURL, projects } from "@/content/projects"
 import { site } from "@/content/site"
 
@@ -40,8 +41,33 @@ function Projects({ items, field, start = 1 }: { items: LabProject[]; field: str
   )
 }
 
+/** Live work needs no heading; the rest are headed by how far along they are. */
+const statusHeads: Record<Status, string | null> = { Live: null, "In development": "In development", Research: "In research" }
+
+/** A field's projects in runs of the same status, each run under its heading, numbered on from `start`. */
+function ProjectGroups({ items, field, start = 1 }: { items: LabProject[]; field: string; start?: number }) {
+  const groups: { status: Status; items: LabProject[]; start: number }[] = []
+  items.forEach((project, i) => {
+    const last = groups.at(-1)
+    if (last?.status === project.status) last.items.push(project)
+    else groups.push({ status: project.status, items: [project], start: start + i })
+  })
+  return groups.map((group) => {
+    const head = statusHeads[group.status]
+    return (
+      <Fragment key={group.start}>
+        {head && <h3 className="small-head caps reveal">{head}</h3>}
+        <Projects items={group.items} field={field} start={group.start} />
+      </Fragment>
+    )
+  })
+}
+
 export default function Home() {
   const sitesee = projects.find((project) => project.slug === "sitesee")!
+  // history's live work comes before the SiteSee card, the rest after it
+  const historyLive = history.projects.filter((project) => project.status === "Live")
+  const historyRest = history.projects.filter((project) => project.status !== "Live")
 
   return (
     <>
@@ -102,7 +128,7 @@ export default function Home() {
               </h2>
               <p className="field-line reveal">{history.lede}</p>
 
-              <Projects items={history.projects.slice(0, 1)} field="H" />
+              <ProjectGroups items={historyLive} field="H" />
 
               <div className="telemetry-wrap reveal">
                 <dl className="telemetry" aria-label={`History Graph snapshot as of ${graphAsOf}`}>
@@ -147,8 +173,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <h3 className="small-head caps reveal">In research</h3>
-              <Projects items={history.projects.slice(1)} field="H" start={2} />
+              <ProjectGroups items={historyRest} field="H" start={historyLive.length + 1} />
             </div>
           </section>
 
@@ -163,8 +188,7 @@ export default function Home() {
               </h2>
               <p className="field-line reveal">{economics.lede}</p>
 
-              <h3 className="small-head caps reveal">In research</h3>
-              <Projects items={economics.projects} field="E" />
+              <ProjectGroups items={economics.projects} field="E" />
             </div>
           </section>
 
@@ -179,8 +203,7 @@ export default function Home() {
               </h2>
               <p className="field-line reveal">{art.lede}</p>
 
-              <h3 className="small-head caps reveal">In research</h3>
-              <Projects items={art.projects} field="A" />
+              <ProjectGroups items={art.projects} field="A" />
             </div>
           </section>
         </div>

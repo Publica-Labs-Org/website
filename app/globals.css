@@ -14,7 +14,6 @@
   --raised-2: #33332f;
   --text: #ecebe6;
   --muted: #a8a7a1;
-  --faint: #93928c;
   --line: rgb(236 235 230 / 9%);
   --radius: 10px;
   --lab: #e8b84a;
@@ -526,7 +525,7 @@ main {
   list-style: none;
   margin: 0;
   padding: 0;
-  color: var(--faint);
+  color: var(--muted);
 }
 .tags li {
   font-size: 12px;
@@ -607,7 +606,7 @@ main {
   margin: 16px 0 0;
   padding-top: 12px;
   border-top: 1px solid var(--line);
-  color: var(--faint);
+  color: var(--muted);
   font-size: 12px;
 }
 
