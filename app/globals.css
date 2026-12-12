@@ -1,32 +1,34 @@
 /*
- * Dark observatory. Near-black, bone-coloured type, and signal yellow for the lab.
- * Each field has its own light: history ice blue, economics lime, art rose.
- * A section's words keep its colour; the nav, cursor and readout fade between them as you scroll.
+ * Dim studio. A soft charcoal page, warm off-white type and softly tinted cards.
+ * The lab is golden ochre; each field has its own colour: history cornflower, economics leaf green, art coral.
+ * A section's words keep its colour; the nav and cursor fade between them as you scroll.
  * One typeface, Geist, at every size.
  */
-@property --accent { syntax: "<color>"; inherits: true; initial-value: #ffd23f; }
-@property --accent-soft { syntax: "<color>"; inherits: true; initial-value: #ffe07a; }
-@property --accent-light { syntax: "<color>"; inherits: true; initial-value: #fff0c2; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #e8b84a; }
+@property --accent-soft { syntax: "<color>"; inherits: true; initial-value: #f0cc7a; }
+@property --accent-light { syntax: "<color>"; inherits: true; initial-value: #f7e3b5; }
 
 :root {
-  --bg: #070708;
-  --raised: #0f0e0e;
-  --text: #ece6da;
-  --muted: #9a948a;
-  --faint: #4a4641;
-  --line: rgb(236 230 218 / 13%);
-  --lab: #ffd23f;
-  --lab-soft: #ffe07a;
-  --lab-light: #fff0c2;
-  --history: #5cc8ff;
-  --history-soft: #9adcff;
-  --history-light: #d6f1ff;
-  --economics: #c6f135;
-  --economics-soft: #d9f77a;
-  --economics-light: #effcc4;
-  --art: #ff6f91;
-  --art-soft: #ff9fb5;
-  --art-light: #ffd6e0;
+  --bg: #1e1e1c;
+  --raised: #2a2a27;
+  --raised-2: #33332f;
+  --text: #ecebe6;
+  --muted: #a8a7a1;
+  --faint: #93928c;
+  --line: rgb(236 235 230 / 9%);
+  --radius: 10px;
+  --lab: #e8b84a;
+  --lab-soft: #f0cc7a;
+  --lab-light: #f7e3b5;
+  --history: #74aee6;
+  --history-soft: #9cc5ee;
+  --history-light: #d0e3f7;
+  --economics: #9ccc6a;
+  --economics-soft: #b8dc90;
+  --economics-light: #dcefc7;
+  --art: #ec8d84;
+  --art-soft: #f2aca5;
+  --art-light: #f9d6d2;
   --accent: var(--lab);
   --accent-soft: var(--lab-soft);
   --accent-light: var(--lab-light);
@@ -38,8 +40,8 @@
 
 @media (prefers-contrast: more) {
   :root {
-    --muted: #c9c3b8;
-    --line: rgb(236 230 218 / 35%);
+    --muted: #cfcec8;
+    --line: rgb(236 235 230 / 35%);
   }
 }
 
@@ -148,9 +150,8 @@ a {
 
 .caps {
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
 }
 
 em {
@@ -174,8 +175,7 @@ em {
 }
 .no-webgl body {
   background:
-    radial-gradient(60vw 60vw at 72% 40%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
-    radial-gradient(50vw 50vw at 20% 90%, rgb(92 115 217 / 12%), transparent 60%),
+    radial-gradient(60vw 60vw at 72% 40%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
     var(--bg);
   background-attachment: fixed;
 }
@@ -185,25 +185,7 @@ em {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(7 7 8 / 75%) 100%);
-}
-
-.grain {
-  position: fixed;
-  inset: -50%;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain 0.9s steps(5) infinite;
-}
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -4%); }
-  60% { transform: translate(-4%, -2%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
+  background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgb(30 30 28 / 70%) 100%);
 }
 
 main {
@@ -224,7 +206,7 @@ main {
   justify-content: space-between;
   gap: 16px;
   padding: 16px var(--pad) 24px;
-  background: linear-gradient(to bottom, rgb(7 7 8 / 92%) 18%, rgb(7 7 8 / 58%) 65%, rgb(7 7 8 / 0%));
+  background: linear-gradient(to bottom, rgb(30 30 28 / 96%) 30%, rgb(30 30 28 / 0%));
 }
 .brand {
   display: inline-flex;
@@ -232,8 +214,8 @@ main {
   gap: 12px;
   min-height: 44px;
   text-decoration: none;
-  font-weight: 700;
-  font-size: 17px;
+  font-weight: 500;
+  font-size: 16px;
   letter-spacing: -0.01em;
 }
 .brand .mark {
@@ -244,96 +226,26 @@ main {
 }
 .nav nav {
   display: flex;
-  gap: 2px;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgb(15 14 14 / 55%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  gap: 4px;
 }
 .nav nav a {
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 11.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 14px;
   text-decoration: none;
   color: var(--muted);
   padding: 0 14px;
   min-height: 36px;
   display: inline-flex;
   align-items: center;
-  border-radius: 999px;
+  border-radius: 8px;
   transition: color 0.3s, background-color 0.3s;
 }
 .nav nav a:hover {
   color: var(--text);
 }
 .nav nav a.is-here {
-  color: var(--bg);
-  background: var(--text);
-}
-.live {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 11.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--muted);
-  transition: color 0.3s;
-}
-.live:hover {
   color: var(--text);
-}
-.live {
-  --accent: var(--history);
-}
-.live i,
-.note i,
-.product-kicker i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);
-  animation: pulse 2.4s infinite;
-  flex: none;
-  display: inline-block;
-}
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
-  70% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent); }
-  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
-}
-
-/* ---------- readout ---------- */
-
-.hud {
-  position: fixed;
-  left: var(--pad);
-  bottom: 22px;
-  z-index: 55;
-  display: flex;
-  gap: 14px;
-  color: var(--muted);
-  font-size: 11px;
-  pointer-events: none;
-  font-variant-numeric: tabular-nums;
-}
-.hud span:first-child {
-  color: var(--accent);
-}
-.hud-right {
-  left: auto;
-  right: var(--pad);
-  gap: 2px;
-}
-.hud-right span:first-child {
-  color: var(--text);
+  background: var(--raised);
 }
 
 /* ---------- labels and shared type ---------- */
@@ -357,13 +269,9 @@ main {
   height: 1px;
   background: var(--line);
 }
-.label .on {
-  color: var(--accent);
-  font-style: normal;
-}
 
 .split {
-  font-weight: 400;
+  font-weight: 500;
   margin: 0;
 }
 .split .line {
@@ -385,17 +293,13 @@ main {
   margin-bottom: -0.25em;
 }
 .split .em {
-  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-soft) 45%, var(--accent-light) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.04em;
+  color: var(--accent);
 }
 
 .field-title {
   font-size: clamp(40px, 5vw, 88px);
   line-height: 1;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   margin-bottom: 32px;
 }
 .field-line {
@@ -460,7 +364,7 @@ main {
 .hero-title {
   font-size: clamp(40px, 4.9vw, 98px);
   line-height: 1;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   margin: auto 0 48px;
 }
 .hero-foot {
@@ -492,7 +396,7 @@ main {
   padding: 26vh var(--pad) 6vh;
 }
 .manifesto {
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(28px, 3.5vw, 56px);
   line-height: 1.15;
   letter-spacing: -0.035em;
@@ -547,13 +451,13 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 52px;
-  padding: 0 26px;
-  border-radius: 999px;
-  font-weight: 600;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius);
+  font-weight: 500;
   font-size: 15px;
   text-decoration: none;
-  background: var(--accent);
+  background: var(--text);
   color: var(--bg);
   overflow: hidden;
   isolation: isolate;
@@ -566,7 +470,7 @@ main {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--text);
+  background: var(--accent);
   border-radius: inherit;
   transform: translateY(101%);
   transition: transform 0.55s var(--ease-out);
@@ -575,12 +479,11 @@ main {
   transform: none;
 }
 .button.ghost {
-  background: transparent;
+  background: var(--raised);
   color: var(--text);
-  box-shadow: inset 0 0 0 1px var(--line);
 }
-.button.ghost:hover {
-  color: var(--bg);
+.button.ghost::before {
+  background: var(--raised-2);
 }
 
 /* a field's projects: H.01, E.01, A.01 */
@@ -593,50 +496,16 @@ main {
 }
 .projects > li {
   padding: 22px 22px 20px;
-  border-radius: 6px;
-  background: rgb(10 10 11 / 62%);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  box-shadow: inset 0 0 0 1px var(--line);
-  transition: box-shadow 0.4s;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 13%, var(--raised));
+  transition: background-color 0.4s;
 }
 .projects > li:hover {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--raised));
 }
-.project-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.project-head > .caps:first-child {
+.project-number {
   color: var(--accent);
-  font-size: 11px;
-}
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 10.5px;
-  color: var(--muted);
-}
-.status::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px currentColor;
-}
-.status-live {
-  color: var(--accent);
-}
-.status-live::before {
-  background: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
-}
-.status-building::before {
-  background: color-mix(in srgb, var(--accent) 55%, transparent);
-  box-shadow: none;
+  font-size: 12px;
 }
 .projects h4 {
   margin: 12px 0 8px;
@@ -653,16 +522,18 @@ main {
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 2px 0;
   list-style: none;
   margin: 0;
   padding: 0;
+  color: var(--faint);
 }
 .tags li {
-  padding: 5px 9px;
-  border-radius: 4px;
-  font-size: 10px;
-  background: rgb(236 230 218 / 7%);
+  font-size: 12px;
+}
+.tags li:not(:last-child)::after {
+  content: "·";
+  padding: 0 8px;
 }
 
 /* lines of research */
@@ -685,8 +556,8 @@ main {
 .audiences strong {
   display: block;
   margin-bottom: 8px;
-  font-weight: 400;
-  font-size: 11px;
+  font-weight: 500;
+  font-size: 13px;
   color: var(--accent);
 }
 .audiences p {
@@ -703,13 +574,10 @@ main {
 
 /* live production telemetry */
 .telemetry-wrap {
-  margin-top: 14px;
+  margin-top: 12px;
   padding: 20px 22px 16px;
-  border-radius: 6px;
-  background: rgb(10 10 11 / 66%);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 8%, var(--raised));
 }
 .telemetry {
   display: grid;
@@ -724,25 +592,23 @@ main {
 }
 .telemetry dt {
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 13px;
 }
 .telemetry dd {
   margin: 0;
-  font-size: clamp(26px, 2.8vw, 36px);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 500;
   line-height: 1.05;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
-  color: var(--text);
-}
-.telemetry div:first-child dd {
-  color: var(--accent);
+  color: var(--accent-soft);
 }
 .telemetry-meta {
   margin: 16px 0 0;
   padding-top: 12px;
   border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 10px;
+  color: var(--faint);
+  font-size: 12px;
 }
 
 /* the graph's public app */
@@ -750,23 +616,19 @@ main {
   position: relative;
   margin-top: 24px;
   padding: 32px;
-  border-radius: 6px;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, transparent), rgb(7 7 8 / 45%) 60%);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 24%, var(--raised));
 }
 .product-kicker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin: 0 0 18px;
   color: var(--accent);
 }
 .product-name {
   margin: 0 0 12px;
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(40px, 4.4vw, 64px);
   line-height: 1;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
 }
 .product-line {
   margin: 0 0 28px;
@@ -782,12 +644,9 @@ main {
   grid-template-columns: minmax(0, 1fr) 390px;
   width: min(1240px, calc(100vw - 2 * var(--pad)));
   margin: 24px 0 0;
-  border-radius: 6px;
+  border-radius: 14px;
   overflow: hidden;
-  background: rgb(9 9 10 / 82%);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--raised);
 }
 .graph-legend {
   position: absolute;
@@ -797,11 +656,10 @@ main {
   flex-wrap: wrap;
   gap: 12px;
   padding: 7px 12px;
-  border-radius: 999px;
-  font-size: 10px;
+  border-radius: 8px;
+  font-size: 12px;
   color: var(--muted);
-  background: rgb(7 7 8 / 80%);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--raised-2);
   pointer-events: none;
 }
 .graph-legend span {
@@ -822,11 +680,11 @@ main {
   background: var(--text);
 }
 .graph-legend .dot-fact {
-  background: rgb(236 230 218 / 42%);
+  background: rgb(236 235 230 / 42%);
 }
 .graph-legend .dot-theme {
   background: var(--accent);
-  box-shadow: 0 0 0 2px rgb(7 7 8), 0 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: 0 0 0 2px var(--raised-2), 0 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 .inspector + .projects {
   margin-top: 56px;
@@ -835,7 +693,6 @@ main {
   position: relative;
   min-height: clamp(460px, 62vh, 640px);
   border-right: 1px solid var(--line);
-  background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 70%);
 }
 .graph-stage {
   user-select: none;
@@ -852,12 +709,11 @@ main {
   width: 34px;
   height: 34px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   font: inherit;
   font-size: 16px;
   color: var(--text);
-  background: rgb(7 7 8 / 80%);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--raised-2);
   cursor: pointer;
 }
 .graph-zoom button:focus-visible {
@@ -885,16 +741,15 @@ main {
 .graph-controls button,
 .claim-picks button {
   min-height: 34px;
-  padding: 0 13px;
+  padding: 0 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   font: inherit;
-  font-size: 10.5px;
+  font-size: 13px;
   color: var(--muted);
-  background: rgb(7 7 8 / 80%);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--raised-2);
   cursor: pointer;
-  transition: color 0.3s, box-shadow 0.3s, background 0.3s;
+  transition: color 0.3s, background 0.3s;
 }
 .graph-controls button:hover,
 .claim-picks button:hover {
@@ -902,9 +757,8 @@ main {
 }
 .graph-controls button[aria-pressed="true"],
 .claim-picks button[aria-pressed="true"] {
-  color: var(--accent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
-  background: color-mix(in srgb, var(--accent) 9%, rgb(7 7 8 / 80%));
+  color: var(--accent-light);
+  background: color-mix(in srgb, var(--accent) 22%, var(--raised-2));
 }
 .graph-controls button:focus-visible,
 .claim-picks button:focus-visible {
@@ -924,24 +778,22 @@ main {
   padding: 12px 18px;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 13px;
 }
 .cycle-toggle {
-  min-height: 26px;
+  min-height: 28px;
   padding: 0 10px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
-  background: rgb(236 230 218 / 6%);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--raised-2);
   cursor: pointer;
-  transition: color 0.25s, box-shadow 0.25s;
+  transition: color 0.25s;
 }
 .cycle-toggle:hover {
   color: var(--text);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .claim-picks {
   display: flex;
@@ -960,7 +812,7 @@ main {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #ffd23f;
+  background: #d9b56a;
 }
 .claims {
   display: grid;
@@ -987,19 +839,19 @@ main {
   letter-spacing: -0.01em;
 }
 .claim-triple b {
-  padding: 5px 9px;
-  border-radius: 999px;
+  padding: 4px 9px;
+  border-radius: 6px;
   font-weight: 400;
-  font-size: 10.5px;
-  color: var(--accent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  font-size: 13px;
+  color: var(--accent-light);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 .claim-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 24px;
   margin: 0 0 14px;
-  font-size: 10.5px;
+  font-size: 13px;
 }
 .claim-meta div {
   display: flex;
@@ -1012,7 +864,7 @@ main {
   margin: 0;
 }
 .claim-meta .disputed {
-  color: #ffd23f;
+  color: #d9b56a;
 }
 .claim-meta .verified {
   color: var(--accent);
@@ -1028,7 +880,7 @@ main {
 .claim-evidence span {
   display: block;
   margin-bottom: 6px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text);
 }
 
@@ -1087,16 +939,13 @@ main {
   position: relative;
   align-self: flex-start;
   display: inline-block;
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(26px, 5.2vw, 96px);
   line-height: 1.15;
   letter-spacing: -0.045em;
   text-decoration: none;
   overflow-wrap: anywhere;
-  background: linear-gradient(100deg, var(--accent), var(--accent-soft) 45%, var(--accent-light));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
   transition: transform 0.5s var(--ease-out);
 }
 .email::after {
@@ -1106,7 +955,7 @@ main {
   right: 0;
   bottom: 0.04em;
   height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: 100% 50%;
   transition: transform 0.7s var(--ease-out);
@@ -1151,7 +1000,7 @@ main {
   padding-top: 24px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 13px;
   line-height: 1.7;
 }
 .colophon a {
@@ -1203,7 +1052,7 @@ main {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgb(236 230 218 / 45%);
+  box-shadow: inset 0 0 0 1px rgb(236 235 230 / 40%);
   transition:
     transform 0.45s var(--ease-out),
     box-shadow 0.3s,
@@ -1222,12 +1071,6 @@ html:has(.graph-stage:hover) .cursor-dot {
 
 /* ---------- smaller screens ---------- */
 
-@media (max-width: 920px) {
-  .live {
-    display: none;
-  }
-}
-
 @media (max-width: 760px) {
   .nav {
     padding: 10px 14px 16px;
@@ -1238,11 +1081,7 @@ html:has(.graph-stage:hover) .cursor-dot {
   }
   .nav nav a {
     padding: 0 8px;
-    font-size: 10px;
-    letter-spacing: 0.07em;
-  }
-  .hud {
-    display: none;
+    font-size: 13px;
   }
   .hero {
     padding: 96px 20px 32px;
@@ -1309,8 +1148,8 @@ html:has(.graph-stage:hover) .cursor-dot {
   /* The scene sits in the top of a phone screen; dim it where the words are. */
   .veil {
     background:
-      linear-gradient(to bottom, transparent 36%, rgb(7 7 8 / 62%) 52%),
-      radial-gradient(140% 80% at 50% 30%, transparent 30%, rgb(7 7 8 / 82%) 100%);
+      linear-gradient(to bottom, transparent 36%, rgb(30 30 28 / 66%) 52%),
+      radial-gradient(140% 80% at 50% 30%, transparent 30%, rgb(30 30 28 / 85%) 100%);
   }
   .nav nav a,
   .graph-controls button,
@@ -1328,7 +1167,7 @@ html:has(.graph-stage:hover) .cursor-dot {
   .graph-legend {
     max-width: calc(100% - 170px);
     gap: 8px 10px;
-    border-radius: 14px;
+    border-radius: 10px;
   }
   /* One swipeable row, so the choices do not cover the graph. */
   .graph-controls {
@@ -1340,11 +1179,7 @@ html:has(.graph-stage:hover) .cursor-dot {
     flex: none;
   }
   main {
-    text-shadow: 0 1px 22px rgb(7 7 8 / 95%), 0 0 2px rgb(7 7 8 / 60%);
-  }
-  .split .em,
-  .email {
-    text-shadow: none;
+    text-shadow: 0 1px 22px rgb(30 30 28 / 95%), 0 0 2px rgb(30 30 28 / 60%);
   }
 }
 
@@ -1353,12 +1188,6 @@ html:has(.graph-stage:hover) .cursor-dot {
   .js .reveal {
     transform: none;
     transition: opacity 0.6s ease;
-  }
-  .grain,
-  .live i,
-  .note i,
-  .product-kicker i {
-    animation: none;
   }
   .manifesto span {
     transition: none;

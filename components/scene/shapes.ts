@@ -283,12 +283,12 @@ function lattice(n: number, r: Rand): Float32Array {
 
 /* ---------- 1 network ---------- */
 
-/** The colours of the social sciences, softened toward the page's bone white. */
-const HUES = ["#5cc8ff", "#c6f135", "#ff9f43", "#ff6f91", "#6c8cff", "#d68cff", "#2dd4bf", "#ffd23f", "#ff7a59", "#4ade80", "#9fd8ff", "#f472b6"].map((hex) =>
-  [1, 3, 5].map((i, k) => (parseInt(hex.slice(i, i + 2), 16) / 255) * 0.62 + [0.93, 0.9, 0.85][k] * 0.38),
+/** The colours of the social sciences, softened a little toward the page's off-white. */
+const HUES = ["#74aee6", "#9ccc6a", "#eba25a", "#ec8d84", "#8f95ec", "#c08ae0", "#5cc2b0", "#e8b84a", "#e57f5f", "#6cc287", "#8cc8ec", "#e58bb4"].map((hex) =>
+  [1, 3, 5].map((i, k) => (parseInt(hex.slice(i, i + 2), 16) / 255) * 0.85 + [0.92, 0.91, 0.88][k] * 0.15),
 )
-const INK = [0.93, 0.9, 0.85]
-const GOLD = [0.94, 0.8, 0.47]
+const INK = [0.92, 0.91, 0.88]
+const GOLD = [0.91, 0.72, 0.29]
 
 /**
  * A graph of nodes gathered round eighteen themes on a sphere, each tied to its nearest

@@ -51,7 +51,7 @@ export class Scene {
     this.count = count
     this.motion = motion
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "high-performance" })
-    this.renderer.setClearColor(0x070708, 1)
+    this.renderer.setClearColor(0x1e1e1c, 1)
     this.camera.position.set(0, 0, DISTANCE)
     if (!motion) this.intro = 1
   }
